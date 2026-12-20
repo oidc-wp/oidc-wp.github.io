@@ -88,23 +88,25 @@ Should return JSON with public keys.
 
 ### Bypassing Auto-Login
 
-If Auto-Login (SSO) is enabled and you need to access WordPress admin:
+If Auto Login (SSO) is on and you can't log in through your identity provider, switch the login type back to the login button. Either way, the WordPress login form returns, so you can log in with a WordPress password.
 
-**Method 1: Direct admin URL with parameter:**
-```
-https://yoursite.com/wp-?oidc_auto_login=0
-```
+**Method 1: a constant in `wp-config.php`**
 
-**Method 2: Define bypass constant:**
 ```php
-// Add to wp-config.php temporarily
-define('OIDC_AUTO_LOGIN_BYPASS', true);
+// Temporary: overrides the Login Type setting until removed.
+define( 'OIDC_LOGIN_TYPE', 'button' );
 ```
 
-**Method 3: Database access:**
-- Update `wp_options` table
-- Find `openid_connect_generic_settings` option
-- Change `login_type` from `auto` to `button`
+Remove the constant once you've fixed the problem.
+
+**Method 2: WP-CLI**
+
+```bash
+wp option patch update openid_connect_generic_settings login_type button
+```
+
+{: .warning }
+> Don't edit the `openid_connect_generic_settings` option directly in the database. It is stored as a serialized PHP array, and changing `auto` to `button` by hand changes the stored string's length, which corrupts all of the plugin's settings.
 
 ---
 
@@ -124,7 +126,7 @@ Include:
 - WordPress version
 - PHP version
 - Plugin version
-- IDP type (Azure AD, Google, Keycloak, etc.)
+- IDP type (Microsoft Entra ID, Google, Keycloak, etc.)
 - Relevant log entries (redact secrets!)
 - Steps to reproduce
 - Expected vs actual behavior

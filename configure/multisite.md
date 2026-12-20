@@ -42,7 +42,7 @@ Settings without a constant (such as the identity and display name claim keys) a
 
 Each site sends its own redirect URI to the IDP:
 
-- Default: `https://site.example.com/wp-admin/admin-ajax.php?action=openid-connect-authorize`
+- **Default**: `https://site.example.com/wp-admin/admin-ajax.php?action=openid-connect-authorize`
 - With [Alternate Redirect URI](settings.md#alternate-redirect-uri) enabled: `https://site.example.com/openid-connect-authorize`
 
 Add the redirect URI of every site that uses the plugin to the client in your IDP. Many IDPs, including Microsoft Entra ID, don't accept wildcard redirect URIs, so new sites need to be added as they're created.

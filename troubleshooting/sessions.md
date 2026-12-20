@@ -19,7 +19,7 @@ nav_order: 7
 
 2. **Check WordPress session settings:**
    - WordPress sessions are separate from IDP tokens
-   - Default: 2 days (can be extended with plugins)
+   - **Default**: 2 days (can be extended with plugins)
 
 3. **Disable Redirect on Logout:**
    - Settings > OpenID Connect Client > Redirect on Logout

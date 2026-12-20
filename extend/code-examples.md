@@ -69,7 +69,7 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 }, 10, 2);
 ```
 
-**See Also:** [Azure AD Role Mapping guide](entra-id-role-mapping.md) for detailed Azure-specific example.
+**See Also:** [Entra ID Role Mapping guide](entra-id-role-mapping.md) for a detailed Entra ID example.
 
 ---
 
@@ -83,9 +83,9 @@ Prevent users from certain email domains from logging in or creating accounts.
  */
 add_filter('openid-connect-generic-user-login-test', function($result, $user_claim) {
     $blocked_domains = [
-        'competitor.com',
-        'spam-domain.com',
-        'temporary-email.net',
+        'competitor.example',
+        'spam.example',
+        'temporary-email.example',
     ];
 
     if (isset($user_claim['email'])) {
@@ -106,9 +106,9 @@ add_filter('openid-connect-generic-user-login-test', function($result, $user_cla
  */
 add_filter('openid-connect-generic-user-creation-test', function($result, $user_claim) {
     $blocked_domains = [
-        'competitor.com',
-        'spam-domain.com',
-        'temporary-email.net',
+        'competitor.example',
+        'spam.example',
+        'temporary-email.example',
     ];
 
     if (isset($user_claim['email'])) {

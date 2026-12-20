@@ -41,3 +41,16 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
+
+# Callouts: a blockquote preceded by {: .note }, {: .important } or {: .warning }
+# (or {: .note-title } etc., whose first line becomes the title).
+callouts:
+  note:
+    title: Note
+    color: purple
+  important:
+    title: Important
+    color: blue
+  warning:
+    title: Warning
+    color: red

@@ -18,7 +18,7 @@ Quick answers to common questions about the OpenID Connect Generic plugin.
 ## What is the client's Redirect URI?
 
 Most OAuth2 servers should require a whitelist of redirect URIs for security purposes. The Redirect URI provided
-by this client is like so:  `https://example.com/wp-admin-ajax.php?action=openid-connect-authorize`
+by this client is like so:  `https://example.com/wp-admin/admin-ajax.php?action=openid-connect-authorize`
 
 Replace `example.com` with your domain name and path to WordPress.
 
@@ -97,8 +97,8 @@ This JSON document contains all the endpoints you need:
 
 **See Also:**
 - [Identity Provider Configuration](identity-providers/index.md) - Finding IDP information
-- [Azure AD guide](identity-providers/microsoft-entra-id.md)
-- [Google Workspace guide](identity-providers/index.md#google-workspace-g-suite-google-apps)
+- [Microsoft Entra ID guide](identity-providers/microsoft-entra-id.md)
+- [Google Workspace guide](identity-providers/index.md#google-workspace)
 - [Keycloak guide](identity-providers/keycloak.md)
 
 ---
@@ -168,7 +168,7 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 
 **See Also:**
 - [Role mapping example](extend/code-examples.md#role-mapping-from-idp-groups)
-- [Azure AD role mapping guide](extend/entra-id-role-mapping.md)
+- [Entra ID role mapping guide](extend/entra-id-role-mapping.md)
 - [Update user claim hook](extend/hooks.md#openid-connect-generic-update-user-using-current-claim)
 
 ---
@@ -260,7 +260,7 @@ The plugin supports one IDP at a time. For multiple IDPs:
    ```
 
 3. **Never commit secrets to version control**:
-   - Add wp-config.php to .gitignore
+   - Add `wp-config.php` to .gitignore
    - Use .env files (with .gitignore)
 
 **See Also:**
@@ -301,8 +301,8 @@ The plugin provides 24 hooks for customization:
 - **[Shortcodes](extend/shortcodes.md)** - Display user info and login buttons
 
 ### Identity Provider Guides
-- [Azure AD](identity-providers/microsoft-entra-id.md)
-- [Google Workspace](identity-providers/index.md#google-workspace-g-suite-google-apps)
+- [Microsoft Entra ID](identity-providers/microsoft-entra-id.md)
+- [Google Workspace](identity-providers/index.md#google-workspace)
 - [Keycloak](identity-providers/keycloak.md)
 - [Amazon Cognito](identity-providers/amazon-cognito.md)
 - [Oracle IDCS](identity-providers/index.md#oracle-identity-cloud-service-idcs)

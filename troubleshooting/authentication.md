@@ -43,7 +43,7 @@ nav_order: 2
 3. **Change user identity method:**
    - Try different Identity Key value
    - Settings > OpenID Connect Client > Identity Key
-   - Try: `sub`, `email`, or `preferred_username`
+   - **Try**: `sub`, `email`, or `preferred_username`
 
 ---
 
@@ -76,8 +76,8 @@ nav_order: 2
 **Solutions:**
 1. **Increase state time limit:**
    - Settings > OpenID Connect Client > State Time Limit
-   - Default: 180 seconds (3 minutes)
-   - Try: 300-600 seconds (5-10 minutes)
+   - **Default**: 180 seconds (3 minutes)
+   - **Try**: 300-600 seconds (5-10 minutes)
 
 2. **Check for caching interference:**
    - Object caching (Redis, Memcached) may be flushing transients too aggressively

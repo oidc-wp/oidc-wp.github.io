@@ -43,20 +43,20 @@ This documentation covers **plugin configuration** - how to configure the WordPr
 Every identity provider has a different admin interface, but the general process is:
 
 1. **Log into your IDP admin console**
-   - Azure AD: Azure Portal > App Registrations
-   - Google Workspace: Google Cloud Console > APIs & Services
-   - Keycloak: Admin Console > Clients
-   - Okta: Admin Dashboard > Applications
-   - Auth0: Dashboard > Applications
+   - **Microsoft Entra ID**: Microsoft Entra admin center > App registrations
+   - **Google Workspace**: Google Cloud Console > APIs & Services
+   - **Keycloak**: Admin Console > Clients
+   - **Okta**: Admin Dashboard > Applications
+   - **Auth0**: Dashboard > Applications
 
 2. **Create new OAuth 2.0 / OpenID Connect application**
-   - Application type: "Web Application" or "Confidential Client"
-   - Name: "WordPress" or your site name
+   - **Application type**: "Web Application" or "Confidential Client"
+   - **Name**: "WordPress" or your site name
 
 3. **Configure redirect URI**
-   - Get from: WordPress Admin > Settings > OpenID Connect Client (shown at top of page)
-   - Usually: `https://yoursite.com/wp-admin-ajax.php?action=openid-connect-authorize`
-   - Or with Alternate Redirect URI: `https://yoursite.com/openid-connect-authorize`
+   - **Get from**: WordPress Admin > Settings > OpenID Connect Client (shown at top of page)
+   - **Usually**: `https://example.com/wp-admin/admin-ajax.php?action=openid-connect-authorize`
+   - **Or with Alternate Redirect URI**: `https://example.com/openid-connect-authorize`
 
 4. **Get credentials and endpoints**
    - Client ID
@@ -82,7 +82,7 @@ Every identity provider has a different admin interface, but the general process
    - **Issuer** - Usually auto-detected, configure only if needed
 
 3. **Choose Login Type:**
-   - **Button** - Adds "Login with OpenID Connect" button to wp-login.php
+   - **Button** - Adds "Login with OpenID Connect" button to `wp-login.php`
    - **Auto Login (SSO)** - Automatically redirects all users to IDP
 
 4. **Configure User Settings:**
@@ -106,7 +106,7 @@ https://your-idp-domain/.well-known/openid-configuration
 
 **Examples:**
 ```
-Azure AD:
+Microsoft Entra ID:
 https://login.microsoftonline.com/{tenant-id}/v2.0/.well-known/openid-configuration
 
 Google:
@@ -169,11 +169,11 @@ openid email profile offline_access
 
 The following guides provide IDP-specific configuration examples contributed by the community:
 
-### Microsoft Azure Active Directory (Azure AD)
+### Microsoft Entra ID (formerly Azure AD)
 
 Microsoft's cloud-based identity provider, part of Microsoft 365 and Azure.
 
-**[View Azure AD Configuration Guide →](microsoft-entra-id.md)**
+**[View Microsoft Entra ID Configuration Guide →](microsoft-entra-id.md)**
 
 **Key notes:**
 - Supports both v1.0 and v2.0 endpoints (v2.0 recommended)
@@ -182,13 +182,13 @@ Microsoft's cloud-based identity provider, part of Microsoft 365 and Azure.
 
 ---
 
-### Google Workspace (G Suite, Google Apps)
+### Google Workspace
 
 Google's cloud identity provider for Workspace customers.
 
 **Reference:**
-* https://docs.openshift.com/acs/3.66/operating/manage-user-access/configure-google-workspace-identity.html
-* https://cloud.google.com/identity-platform/docs/web/oidc
+* [Configuring Google Workspace as an identity provider](https://docs.openshift.com/acs/3.66/operating/manage-user-access/configure-google-workspace-identity.html) (Red Hat documentation)
+* [Signing in users with OIDC](https://cloud.google.com/identity-platform/docs/web/oidc) (Google Cloud documentation)
 **Key notes:**
 - Requires Google Cloud Console project
 - Simple configuration with well-documented endpoints
@@ -240,10 +240,10 @@ Open-source identity platform, available as ZITADEL Cloud or self-hosted.
 Oracle's cloud-based identity management platform.
 
 **Reference:**
-* https://docs.oracle.com/en/cloud/paas/identity-cloud/index.html
-* https://docs.oracle.com/en/cloud/paas/identity-cloud/sample.html
-* https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/queryinguseinfo.html
-* https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/openidconnectauthcode.html
+* [Oracle Identity Cloud Service](https://docs.oracle.com/en/cloud/paas/identity-cloud/index.html) (Oracle documentation)
+* [Oracle Identity Cloud Service samples](https://docs.oracle.com/en/cloud/paas/identity-cloud/sample.html)
+* [Querying user info](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/queryinguseinfo.html) (Oracle REST API)
+* [OpenID Connect authorization code flow](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/openidconnectauthcode.html) (Oracle REST API)
 **Key notes:**
 - Enterprise identity management
 - Part of Oracle Cloud Infrastructure
@@ -275,7 +275,7 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 }, 10, 2);
 ```
 
-See [Azure AD Role Mapping guide](../extend/entra-id-role-mapping.md) for detailed example.
+See [Entra ID Role Mapping guide](../extend/entra-id-role-mapping.md) for detailed example.
 
 ---
 

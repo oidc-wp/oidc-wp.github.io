@@ -21,7 +21,7 @@ nav_order: 4
 
 3. **Customize email formatting:**
    - Settings > OpenID Connect Client > Email Formatting
-   - Use template to create unique emails: `{sub}@company.local`
+   - **Use template to create unique emails**: `{sub}@company.local`
 
 ---
 
@@ -42,7 +42,7 @@ nav_order: 4
 3. **Review PHP error logs:**
    - User creation may be failing due to PHP errors
    - Check WordPress debug.log
-   - Enable WP_DEBUG to see errors
+   - Enable `WP_DEBUG` to see errors
 
 ---
 

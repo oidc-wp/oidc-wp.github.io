@@ -187,16 +187,16 @@ For complete documentation of all settings, see [Settings Reference](settings.md
 ## Troubleshooting
 
 **Constants not taking effect:**
-- Ensure constants are defined **before** `require_once(ABSPATH . 'wp-settings.php');` in wp-config.php
+- Ensure constants are defined **before** `require_once(ABSPATH . 'wp-settings.php');` in `wp-config.php`
 - Check for typos in constant names (they are case-sensitive)
 - Clear any object caching (Redis, Memcached, etc.)
 
 **Settings page shows "Disabled":**
 - This is expected when a constant is defined - it means the setting is locked
-- To change the value, update the constant in wp-config.php
+- To change the value, update the constant in `wp-config.php`
 
 **Need to temporarily override:**
-- Comment out the constant definition in wp-config.php
+- Comment out the constant definition in `wp-config.php`
 - Configure via admin UI
 - Re-enable constant when testing is complete
 

@@ -19,6 +19,56 @@ Fixes to the live documentation go to `main`, and are merged into any open `rele
 - Don't rename a page without adding its old URL to `redirect_from` in its front matter.
 - Wrap code samples that contain `{{` or `{%` in `{% raw %}` and `{% endraw %}`.
 
+## Style
+
+- Inline code, setting values, file names, URLs shown as examples and placeholders go in backticks: `wp-config.php`, `https://example.com/openid-connect-authorize`.
+- Off-site URLs are links with descriptive text, never bare URLs or "here".
+- Bullets that start with a label separate it with a colon and bold it: `- **Client Secret**: ...`.
+- Example domains use `example.com` (or `.example`), never real or made-up domains.
+- Write in the second person ("you"); community guides included.
+- Name products by their current names, adding the old name where people search for it: Microsoft Entra ID (formerly Azure AD).
+- Screenshots need alt text that describes what they show.
+
+### Callouts
+
+A blockquote preceded by a callout class. With `-title`, the first line is the title:
+
+```markdown
+{: .warning-title }
+> Security Warning
+>
+> - First point
+```
+
+- `note` (purple): useful background.
+- `important` (blue): consequences to understand before changing something, such as security implications.
+- `warning` (red): actions that can break a site or weaken its security.
+
+### Settings Reference entries
+
+Copy this for a new setting in `configure/settings.md`. Keep the table rows in this order; use `None` when a setting has no constant and `—` when an example value doesn't apply. Put examples that need more than a value (a `define()` snippet, a hook) below the table.
+
+```markdown
+### Setting Label
+
+| Setting Name | `setting_key` |
+|---|---|
+| Purpose | One sentence on what the setting does. |
+| Environment Variable | `OIDC_SETTING_KEY` |
+| Location | Settings > OpenID Connect Client > Client Settings |
+| Default Value | `default` |
+| Example Value | `value` — what it does<br>`another` — what it does |
+{: .setting }
+
+**Notes:**
+- Since 3.x.0
+- Anything else worth knowing
+
+**Related Settings:** [Other Setting](#other-setting)
+
+---
+```
+
 ## Preview
 
 With Ruby and Bundler:

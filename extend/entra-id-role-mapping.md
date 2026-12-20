@@ -6,11 +6,11 @@ nav_order: 4
 
 # Entra ID Role Mapping (formerly Azure AD)
 
-The Microsoft Azure AD implementation of OpenID Connect doesn't provide a way to include the `roles` claim in the Access Token it's found in the ID Token. Currently the plugin doesn't provide an authentication hook prior to user login that can perform a role mapping with the ID Token. This current limitation is being evaluated to determine a way to update the plugin to so that the ID Token can be leveraged during authentication prior to login.
+The Microsoft Entra ID (formerly Azure AD) implementation of OpenID Connect doesn't provide a way to include the `roles` claim in the Access Token it's found in the ID Token. Currently the plugin doesn't provide an authentication hook prior to user login that can perform a role mapping with the ID Token. This current limitation is being evaluated to determine a way to update the plugin to so that the ID Token can be leveraged during authentication prior to login.
 
-Given the nature of the current hooks available the only way to accomplish user role mapping with Azure AD is to use the `openid-connect-generic-user-logged-in` hook. The problem with this hook is that it runs after the user is already logged in to WordPress so the user will need to be updated, logged out, then logged back in.
+Given the nature of the current hooks available the only way to accomplish user role mapping with Entra ID is to use the `openid-connect-generic-user-logged-in` hook. The problem with this hook is that it runs after the user is already logged in to WordPress so the user will need to be updated, logged out, then logged back in.
 
-The example below can be included in a Must User plugin to accomplish user role mapping. This code provides additional plugin settings to manage the role mapping from the WordPress Dashboard. A version of this code has been tested and used in a production Azure AD environment.
+The example below can be included in a must-use plugin to accomplish user role mapping. This code provides additional plugin settings to manage the role mapping from the WordPress Dashboard. A version of this code has been tested and used in a production Entra ID environment.
 
 ```php
 /**

@@ -22,8 +22,8 @@ nav_order: 6
    - If button appears, your theme has a custom login page
 
 3. **Check for login page customization:**
-   - Some plugins (WooCommerce, custom login plugins) replace wp-login.php
-   - Use shortcode instead: `[openid_connect_generic_login_button]`
+   - Some plugins (WooCommerce, custom login plugins) replace `wp-login.php`
+   - **Use shortcode instead**: `[openid_connect_generic_login_button]`
    - See [Shortcodes](../extend/shortcodes.md) for details
 
 ---

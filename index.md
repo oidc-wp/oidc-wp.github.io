@@ -25,7 +25,7 @@ Install via WordPress.org plugin repository (search for "OpenID Connect Generic 
 
 ### 2. Gather IDP Information
 
-From your Identity Provider (Azure AD, Google, Keycloak, etc.), you'll need:
+From your Identity Provider (Microsoft Entra ID, Google, Keycloak, etc.), you'll need:
 - **Client ID** - Your application identifier
 - **Client Secret** - Your application secret key
 - **Authorization Endpoint** - Login URL
@@ -40,12 +40,12 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 2. Enter your IDP information:
    - Client ID
    - Client Secret
-   - Scope (typically: `openid email profile`)
+   - **Scope (typically**: `openid email profile`)
    - Login Endpoint URL
    - Userinfo Endpoint URL
    - Token Validation Endpoint URL
 3. Choose **Login Type**:
-   - **Button** - Adds "Login with OpenID Connect" button to wp-login.php
+   - **Button** - Adds "Login with OpenID Connect" button to `wp-login.php`
    - **Auto Login (SSO)** - Automatically redirects to IDP
 
 ### 4. Test Authentication
@@ -78,8 +78,8 @@ You're a WordPress administrator setting up authentication.
 - **[Troubleshooting Common Issues](troubleshooting/index.md)** - Fix authentication problems
 
 **Popular IDP guides:**
-- [Azure AD](identity-providers/microsoft-entra-id.md)
-- [Google Workspace](identity-providers/index.md#google-workspace-g-suite-google-apps)
+- [Microsoft Entra ID](identity-providers/microsoft-entra-id.md)
+- [Google Workspace](identity-providers/index.md#google-workspace)
 - [Keycloak](identity-providers/keycloak.md)
 - [Amazon Cognito](identity-providers/amazon-cognito.md)
 - [Oracle IDCS](identity-providers/index.md#oracle-identity-cloud-service-idcs)

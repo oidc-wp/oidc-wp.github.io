@@ -23,7 +23,7 @@ nav_order: 3
 
 3. **Common issuer patterns:**
    ```
-   Azure AD: https://login.microsoftonline.com/{tenant-id}/v2.0
+   Entra ID: https://login.microsoftonline.com/{tenant-id}/v2.0
    Entra ID multitenant: https://login.microsoftonline.com/{tenantid}/v2.0
    Google: https://accounts.google.com
    Keycloak: https://keycloak.example.com/realms/{realm-name}
@@ -39,7 +39,7 @@ nav_order: 3
 1. **Configure JWKS URI:**
    - Settings > OpenID Connect Client > JWKS URI
    - Find endpoint in IDP's `.well-known/openid-configuration`
-   - Usually: `https://your-idp.com/.well-known/jwks.json`
+   - **Usually**: `https://your-idp.com/.well-known/jwks.json`
 
 2. **Clear JWKS cache:**
    - Keys may be cached and outdated. Since 3.12.1 the plugin fetches them again when a token uses a key it hasn't cached

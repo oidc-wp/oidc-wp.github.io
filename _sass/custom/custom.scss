@@ -77,3 +77,19 @@ body {
 .side-bar .nav-list .nav-list-item .nav-list .nav-list-item {
   font-size: 1rem !important;
 }
+
+// Settings Reference entries: a two-column table of the setting's details.
+table.setting {
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th:first-child,
+  td:first-child {
+    width: 11rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}

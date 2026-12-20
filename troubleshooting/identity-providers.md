@@ -8,13 +8,13 @@ nav_order: 8
 
 Problems specific to one identity provider. For setup, see [Identity Providers](../identity-providers/index.md).
 
-## Azure AD Issues
+## Microsoft Entra ID (formerly Azure AD) Issues
 
 **Problem: "Invalid audience" error**
 - **Solution:** Ensure Client ID matches Application (client) ID in Azure exactly
 
 **Problem: Groups not available in claims**
-- **Solution:** Configure optional claims in Azure AD app manifest
+- **Solution:** Configure optional claims in the Entra ID app registration's manifest
 
 ---
 

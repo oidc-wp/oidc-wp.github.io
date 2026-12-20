@@ -195,7 +195,7 @@ add_filter('openid-connect-generic-user-creation-test', function($result, $user_
 **Purpose:** React to a new WordPress user being created via OpenID Connect.
 
 **Parameters:**
-- `$user` (WP_User) - The newly created user object
+- `$user` (`WP_User`) - The newly created user object
 - `$user_claim` (array) - User information from IDP
 
 **Use Cases:**
@@ -294,7 +294,7 @@ add_action('openid-connect-generic-user-update', function($uid) {
 **Purpose:** Update an existing user's data using current IDP claims on every login.
 
 **Parameters:**
-- `$user` (WP_User) - The WordPress user object
+- `$user` (`WP_User`) - The WordPress user object
 - `$user_claim` (array) - Current user information from IDP
 
 **Use Cases:**
@@ -404,7 +404,7 @@ add_filter('openid-connect-generic-alter-user-data', function($user_data, $user_
 - Only affects new user creation, not existing user updates
 - Runs immediately before `wp_insert_user()` is called
 - Follows `wp_insert_user()` data structure
-- Available fields: `user_login`, `user_email`, `user_pass`, `first_name`, `last_name`, `display_name`, `role`, etc.
+- **Available fields**: `user_login`, `user_email`, `user_pass`, `first_name`, `last_name`, `display_name`, `role`, etc.
 
 ---
 
@@ -414,7 +414,7 @@ add_filter('openid-connect-generic-alter-user-data', function($user_data, $user_
 **Purpose:** Final event when a user successfully logs in via OpenID Connect.
 
 **Parameters:**
-- `$user` (WP_User) - The WordPress user object
+- `$user` (`WP_User`) - The WordPress user object
 
 **Use Cases:**
 - Final login notifications
@@ -455,7 +455,7 @@ add_action('openid-connect-generic-user-logged-in', function($user) {
 
 **Parameters:**
 - `$remember_me` (bool) - Default: `false` (2-day session)
-- `$user` (WP_User) - The user logging in
+- `$user` (`WP_User`) - The user logging in
 - `$token_response` (array) - Token response from IDP
 - `$id_token_claim` (array) - Decoded ID token claims
 - `$user_claim` (array) - User claims from userinfo endpoint
@@ -832,7 +832,7 @@ add_filter('openid-connect-generic-alter-request', function($request, $operation
 
 **Notes:**
 - Request follows WordPress `wp_remote_post()` format
-- Available keys: `body`, `headers`, `timeout`, `sslverify`, etc.
+- **Available keys**: `body`, `headers`, `timeout`, `sslverify`, etc.
 - Be careful not to break required parameters
 - Operations occur at different points in the OAuth flow
 
@@ -992,7 +992,7 @@ add_filter( 'openid-connect-generic-redirect-uri', function ( $redirect_uri, $se
 
 **Parameters:**
 - `$redirect_url` (string) - Where user will be redirected
-- `$user` (WP_User) - The logged-in user
+- `$user` (`WP_User`) - The logged-in user
 
 **Use Cases:**
 - Role-based redirects
@@ -1067,9 +1067,9 @@ add_filter('openid-connect-generic-settings-fields', function($fields) {
 
 **Notes:**
 - New settings are automatically saved to plugin options
-- Access via: `$settings = get_option('openid_connect_generic_settings', []);`
-- Sections: `client_settings`, `authorization_settings`, `user_settings`, `log_settings`
-- Field types: `text`, `checkbox`, `select`, `number`
+- **Access via**: `$settings = get_option('openid_connect_generic_settings', []);`
+- **Sections**: `client_settings`, `authorization_settings`, `user_settings`, `log_settings`
+- **Field types**: `text`, `checkbox`, `select`, `number`
 
 ---
 
