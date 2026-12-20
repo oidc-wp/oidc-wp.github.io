@@ -52,7 +52,7 @@ When a setting is defined as a constant, it **overrides** the database value and
 - **Link Existing Users:** `OIDC_LINK_EXISTING_USERS` (boolean)
 - **Link Users Without Verified Email:** `OIDC_LINK_UNVERIFIED_USERS` (boolean). Only set to `true` if your IDP stops people from using an email address or user name that belongs to someone else; see [Settings Reference](settings.md#link-users-without-verified-email).
 - **Redirect User Back to Origin Page:** `OIDC_REDIRECT_USER_BACK` (boolean)
-- **Redirect on Logout:** `OIDC_REDIRECT_ON_LOGOUT` (boolean)
+- **Redirect on Logout:** `OIDC_REDIRECT_ON_LOGOUT` (boolean), no effect since 3.10.0
 
 ### Log Settings
 
