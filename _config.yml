@@ -1,0 +1,43 @@
+title: OpenID Connect Generic Client
+description: Documentation for the OpenID Connect Generic Client WordPress plugin. Log in to WordPress with any OpenID Connect provider.
+url: https://oidc-wp.github.io
+baseurl: ""
+
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-redirect-from
+  - jekyll-relative-links
+  - jekyll-seo-tag
+
+permalink: pretty
+relative_links:
+  enabled: true
+  collections: false
+
+logo: /assets/images/logo.png
+color_scheme: brand
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  "Plugin on GitHub": https://github.com/oidc-wp/openid-connect-generic
+  "WordPress.org": https://wordpress.org/plugins/daggerhart-openid-connect-generic/
+aux_links_new_tab: true
+
+back_to_top: true
+footer_content: >-
+  <a href="https://github.com/oidc-wp/openid-connect-generic">Plugin repository</a> ·
+  <a href="https://github.com/oidc-wp/openid-connect-generic/issues">Report an issue</a>
+
+gh_edit_link: true
+gh_edit_link_text: "Edit this page on GitHub"
+gh_edit_repository: https://github.com/oidc-wp/oidc-wp.github.io
+gh_edit_branch: main
+gh_edit_view_mode: edit
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

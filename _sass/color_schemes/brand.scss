@@ -1,0 +1,15 @@
+// Brand colours from the plugin's icon and banner. Loaded after the light scheme,
+// so only the differences are set here. White on the sidebar purple passes WCAG AAA (11.5:1);
+// purple links on white pass too. Pink, blue and teal stay decorative.
+$brand-purple: #7a2cff;
+// Sidebar: the brand purple's hue at 34% lightness (HSL 262, 100%, 34%), fading about 12% darker at the bottom.
+$brand-purple-deep: #4000ad;
+$brand-purple-deepest: #380099;
+
+// Darker text than the theme's mid-grey, for readability (about 14:1 on white).
+$body-text-color: #2e2b33;
+$body-heading-color: #1a1820;
+
+$link-color: $brand-purple;
+$btn-primary-color: $brand-purple;
+$sidebar-color: $brand-purple-deep;

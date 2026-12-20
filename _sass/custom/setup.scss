@@ -1,0 +1,7 @@
+// Wider sidebar for the 1rem navigation text (theme default 16.5rem).
+$nav-width: 18rem;
+
+// Inter (assets/fonts, SIL Open Font License), the banner's typeface, with the
+// system fonts as fallback while it loads.
+$body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+$body-line-height: 1.6;

@@ -1,0 +1,77 @@
+// Inter, Latin subset (assets/fonts/Inter-OFL.txt): one variable file for every weight.
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+
+// A thin bar in the banner's gradient across the top of every page.
+body {
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, #2b6bff, #7a2cff 45%, #ff2fb3 75%, #00e0c4) 1;
+}
+
+// Deep purple sidebar with white text (11.5:1), fading about 12% darker from 75% down.
+.side-bar {
+  border-right: 0;
+  background-image: linear-gradient(to bottom, #4000ad 75%, #380099 100%);
+
+  .site-header {
+    border-bottom-color: rgba(#fff, 0.2);
+  }
+
+  .site-title,
+  .site-title:hover,
+  .site-button,
+  .nav-list .nav-list-item .nav-list-link,
+  .nav-list .nav-list-item .nav-list-expander,
+  .nav-list .nav-list-item .nav-list .nav-list-item .nav-list-link {
+    color: #fff;
+  }
+
+  .site-title:hover,
+  .nav-list .nav-list-item .nav-list-link:hover,
+  .nav-list .nav-list-item .nav-list-expander:hover {
+    background-image: none;
+    background-color: rgba(#fff, 0.12);
+  }
+
+  .nav-list .nav-list-item .nav-list-link.active {
+    background-image: none;
+    background-color: rgba(#000, 0.2);
+    font-weight: 600;
+  }
+
+  .nav-list .nav-list-item .nav-list .nav-list-item .nav-list-link {
+    opacity: 0.92;
+  }
+}
+
+// The mark on a white disc, beside the site name.
+.site-title {
+  gap: 0.75rem;
+}
+
+.site-logo {
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #fff;
+  background-position: center;
+  background-size: 82%;
+  border-radius: 50%;
+}
+
+.site-name {
+  font-size: 1rem !important;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+// Larger sidebar navigation (the theme uses 0.875rem, and 0.75rem for child pages).
+.side-bar .nav-list .nav-list-item,
+.side-bar .nav-list .nav-list-item .nav-list .nav-list-item {
+  font-size: 1rem !important;
+}
