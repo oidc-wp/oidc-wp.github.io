@@ -69,6 +69,23 @@ https://example.com/*
 
 If it's missing, logging out ends on a Keycloak error page with `invalid_redirect_uri`, naming the `wp-login.php?loggedout=true` address the plugin sent.
 
+## Back-Channel Logout
+
+With [Back-Channel Logout](../configure/settings.md#back-channel-logout), Keycloak can end a user's WordPress sessions, for example when the user logs out of another application or an administrator signs them out. Since 3.13.0.
+
+1. In the plugin's settings, tick **Back-Channel Logout** (Users tab), and copy the **Back-Channel Logout URL** from the URLs tab. It looks like `https://example.com/wp-admin/admin-ajax.php?action=openid-connect-backchannel-logout`.
+2. In Keycloak, open the client, and under **Logout settings**:
+   - Set **Backchannel logout URL** to that address.
+   - Turn on **Backchannel logout session required**, so each logout token names the session (`sid`) to end.
+3. Save.
+
+**What Keycloak sends:**
+
+- When a user logs out, or an administrator uses **Sign out** on the user, Keycloak sends one logout token naming one session (`sid`), and the plugin ends the matching WordPress session. A user's other WordPress sessions stay logged in.
+- The realm's **Sign out all active sessions** doesn't send logout tokens, so it doesn't log anyone out of WordPress.
+
+Failed logout requests are logged as `backchannel-logout-failed` when [logging](../troubleshooting/index.md#turning-on-logging) is on.
+
 ## Related Documentation
 
 - [Identity Provider Configuration](index.md)
