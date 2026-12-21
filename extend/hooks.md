@@ -57,7 +57,7 @@ add_filter('openid-connect-generic-user-login-test', function($result, $user_cla
     // Block specific email addresses
     $blocked_emails = ['terry@example.com', 'spam@example.com'];
 
-    if (isset($user_claim['email']) && in_array($user_claim['email'], $blocked_emails]) {
+    if (isset($user_claim['email']) && in_array($user_claim['email'], $blocked_emails)) {
         return false;
     }
 
@@ -75,7 +75,7 @@ add_filter('openid-connect-generic-user-login-test', function($result, $user_cla
         $email_parts = explode('@', $user_claim['email']);
         $domain = isset($email_parts[1]) ? $email_parts[1] : '';
 
-        if (!in_array($domain, $allowed_domains]) {
+        if (!in_array($domain, $allowed_domains)) {
             return false;
         }
     }
@@ -83,7 +83,6 @@ add_filter('openid-connect-generic-user-login-test', function($result, $user_cla
     return $result;
 }, 10, 2);
 ```
-
 
 **Notes:**
 - Returning `false` blocks login with a generic error message
@@ -129,8 +128,8 @@ add_filter('openid-connect-generic-user-creation-test', function($result, $user_
 ```php
 add_filter('openid-connect-generic-user-creation-test', function($result, $user_claim) {
     // Only create accounts for users in "approved_users" group
-    if (isset($user_claim['groups']) && is_array($user_claim['groups']]) {
-        if (in_array('approved_users', $user_claim['groups']]) {
+    if (isset($user_claim['groups']) && is_array($user_claim['groups'])) {
+        if (in_array('approved_users', $user_claim['groups'])) {
             return true;
         }
     }
@@ -139,7 +138,6 @@ add_filter('openid-connect-generic-user-creation-test', function($result, $user_
     return false;
 }, 10, 2);
 ```
-
 
 **Notes:**
 - This only runs when "Create user if does not exist" setting is enabled
@@ -202,7 +200,6 @@ add_action('openid-connect-generic-user-create', function($user, $user_claim) {
 }, 10, 2);
 ```
 
-
 **Notes:**
 - Runs immediately after user is created in WordPress database
 - User is not yet logged in at this point
@@ -239,8 +236,6 @@ add_action('openid-connect-generic-user-update', function($uid) {
 });
 ```
 
-
-
 **Notes:**
 - Runs for existing users only (not new users)
 - Runs before `openid-connect-generic-update-user-using-current-claim`
@@ -268,9 +263,9 @@ add_action('openid-connect-generic-user-update', function($uid) {
 add_action('openid-connect-generic-update-user-using-current-claim', function($user, $user_claim) {
     // Update WordPress role based on IDP groups on every login
     if (!empty($user_claim['groups'])) {
-        if (in_array('wordpress-admins', $user_claim['groups']]) {
+        if (in_array('wordpress-admins', $user_claim['groups'])) {
             $user->set_role('administrator');
-        } elseif (in_array('wordpress-editors', $user_claim['groups']]) {
+        } elseif (in_array('wordpress-editors', $user_claim['groups'])) {
             $user->set_role('editor');
         } else {
             $user->set_role('subscriber');
@@ -307,7 +302,6 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
     }
 }, 10, 2);
 ```
-
 
 **Notes:**
 - Runs on every login for existing users
@@ -359,12 +353,46 @@ add_filter('openid-connect-generic-alter-user-data', function($user_data, $user_
 }, 10, 2);
 ```
 
-
 **Notes:**
 - Only affects new user creation, not existing user updates
 - Runs immediately before `wp_insert_user()` is called
 - Follows `wp_insert_user()` data structure
 - **Available fields**: `user_login`, `user_email`, `user_pass`, `first_name`, `last_name`, `display_name`, `role`, etc.
+
+---
+
+### `openid-connect-generic-alter-user-claim`
+
+**Type:** Filter
+**Purpose:** Change the user claim before a new user is created from it.
+
+**Parameters:**
+- `$user_claim` (array) - The user claim from the IDP
+
+**Return:** The user claim.
+
+**Use Cases:**
+- Clean up claim values before they become the new user's username, email, nickname and display name
+- Fill in a claim the IDP doesn't send
+
+**Example: Use the Email's Local Part When There's No Username**
+```php
+add_filter(
+	'openid-connect-generic-alter-user-claim',
+	function ( $user_claim ) {
+		if ( empty( $user_claim['preferred_username'] ) && ! empty( $user_claim['email'] ) ) {
+			$user_claim['preferred_username'] = strstr( $user_claim['email'], '@', true );
+		}
+		return $user_claim;
+	}
+);
+```
+
+**Notes:**
+- Only runs when a new user is created, not on later logins.
+- To change the user's data itself, use [`openid-connect-generic-alter-user-data`](#openid-connect-generic-alter-user-data).
+
+**Related Hooks:** [`openid-connect-generic-alter-user-data`](#openid-connect-generic-alter-user-data), [`openid-connect-generic-user-creation-test`](#openid-connect-generic-user-creation-test)
 
 ---
 
@@ -386,7 +414,7 @@ add_filter('openid-connect-generic-alter-user-data', function($user_data, $user_
 ```php
 add_action('openid-connect-generic-user-logged-in', function($user) {
     // Send alert when admin logs in
-    if (in_array('administrator', $user->roles]) {
+    if (in_array('administrator', $user->roles)) {
         $to = get_option('admin_email');
         $subject = 'Admin Login Alert';
         $message = "Admin user {$user->user_login} logged in via OpenID Connect at " . current_time('mysql');
@@ -395,8 +423,6 @@ add_action('openid-connect-generic-user-logged-in', function($user) {
     }
 });
 ```
-
-
 
 **Notes:**
 - This is the last hook that fires during login
@@ -431,7 +457,7 @@ add_action('openid-connect-generic-user-logged-in', function($user) {
 ```php
 add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $token_response, $id_token_claim, $user_claim, $subject_identity) {
     // Give administrators 14-day sessions, regular users 2 days
-    if (in_array('administrator', $user->roles]) {
+    if (in_array('administrator', $user->roles)) {
         return true;  // 14 days
     }
 
@@ -508,7 +534,6 @@ add_action('openid-connect-generic-state-not-found', function($state) {
 });
 ```
 
-
 **Notes:**
 - State not found could indicate:
   - CSRF attack attempt
@@ -541,7 +566,6 @@ add_action('openid-connect-generic-state-expired', function($state) {
     error_log('OIDC: State expired - ' . $state . ' from IP ' . $_SERVER['REMOTE_ADDR']);
 });
 ```
-
 
 **Notes:**
 - Default state timeout is 180 seconds (3 minutes)
@@ -697,7 +721,6 @@ add_filter('openid-connect-modify-token-response-before-validation', function($t
 });
 ```
 
-
 **Security Warning:**
 - Be very careful modifying tokens
 - Incorrect modifications can break authentication
@@ -746,7 +769,6 @@ add_filter('openid-connect-modify-id-token-claim-before-validation', function($i
 });
 ```
 
-
 **Example 2: Transform Group Claims**
 ```php
 add_filter('openid-connect-modify-id-token-claim-before-validation', function($id_token_claim) {
@@ -759,7 +781,6 @@ add_filter('openid-connect-modify-id-token-claim-before-validation', function($i
     return $id_token_claim;
 });
 ```
-
 
 **Security Warning:**
 - Modifications happen before signature validation
@@ -786,7 +807,6 @@ add_filter('openid-connect-modify-id-token-claim-before-validation', function($i
 - Add extra parameters for specific IDPs
 - Modify request format for compatibility
 - Add authentication methods
-
 
 **Example 1: Add IDP-Specific Parameters**
 ```php
@@ -886,7 +906,6 @@ add_filter('openid-connect-generic-auth-url', function($url) {
 });
 ```
 
-
 **Example 2: Conditional Parameters**
 ```php
 add_filter('openid-connect-generic-auth-url', function($url) {
@@ -925,7 +944,6 @@ add_filter('openid-connect-generic-client-redirect-to', function($redirect_url) 
     return $redirect_url;
 });
 ```
-
 
 ---
 
@@ -989,7 +1007,7 @@ add_filter( 'openid-connect-generic-redirect-uri', function ( $redirect_uri, $se
 ```php
 add_action('openid-connect-generic-redirect-user-back', function($redirect_url, $user) {
     // Send admins to user management, others to homepage
-    if (in_array('administrator', $user->roles]) {
+    if (in_array('administrator', $user->roles)) {
         wp_redirect(admin_url('users.php'));
         exit;
     } else {
@@ -1044,7 +1062,7 @@ add_filter('openid-connect-generic-settings-fields', function($fields) {
             'dev' => 'Development',
             'staging' => 'Staging',
             'production' => 'Production',
-        ),
+        ],
         'section' => 'client_settings',
     ];
 
@@ -1146,16 +1164,6 @@ add_action('openid-connect-generic-cron-daily', function() {
 ---
 
 ## Deprecated Hooks
-
-### `openid-connect-generic-alter-user-claim`
-
-**Status:** Deprecated
-**Replacement:** Use [openid-connect-generic-alter-user-data](#openid-connect-generic-alter-user-data) instead
-
-**Why Deprecated:**
-Limited usefulness due to plugin architecture changes. You can only modify `first_name` and `last_name` with this hook, but `alter-user-data` provides access to all user fields.
-
----
 
 ### `openid-connect-generic-cookie-redirect-url`
 
