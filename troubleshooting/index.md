@@ -27,44 +27,62 @@ Solutions to common problems when configuring and using the plugin.
 
 ## Logging and Debugging
 
-### Enabling Debug Logging
+### Turning on Logging
 
-**1. Enable plugin logging:**
-- Settings > OpenID Connect Client > Log Settings
-- Check "Enable Logging"
-- Set Log Limit (default 1000)
-- View logs at bottom of settings page
+1. Go to **Settings > OpenID Connect Client**, open the **Logs** tab, and tick **Enable Logging**.
+2. Try the login that fails.
+3. Open the log: **Settings > OpenID Connect Client > Logs**, or **View logs** on the Logs tab.
 
-**2. Enable WordPress debugging:**
+To see every step of a login, including token and user info requests, also tick [Verbose Logging](../configure/settings.md#verbose-logging). Turn both off when you're done: logs can contain personal data.
+
+### The Logs Page
+
+- **Summary:** whether logging and verbose logging are on, the Log Limit, how many entries are stored, and the oldest and newest.
+- **Entries:** the time, type, user and details of each event, newest first. Click the time column to sort.
+- **Filters:** show one type, or one user. Above 100 users, type a login, email or user ID instead of choosing from the list.
+- **Search:** finds text in the details and the request URL.
+- **Screen Options:** how many entries a page shows.
+- **Clear All Logs:** deletes every entry, after a confirmation.
+
+Logs are kept in their own database table (`{prefix}openid_connect_generic_logs`), and [Log Limit](../configure/settings.md#log-limit) keeps the newest entries.
+
+### Log Types
+
+A failed login is logged with its error code as the type, such as `missing-state` or `link-requires-verified-email`; the troubleshooting pages explain each one. The plugin also logs these types:
+
+| Type | Meaning |
+|---|---|
+| `login-success` | A user logged in. |
+| `user-created`, `user-updated` | The plugin created a user, or updated one from the IDP's claims. |
+| `user-link-mismatch` | An existing account wasn't linked: its email or user name differs from the IDP's. See [Authentication Failures](authentication.md#your-login-could-not-be-linked-to-an-existing-account). |
+| `user-identity-near-match` | No user has exactly this IDP identity; users with a similar one were ignored. |
+| `authentication-retry` | The IDP returned an error the plugin retries once. |
+| `invalid-state`, `missing-nonce` | The login's state or nonce didn't check out. See [Authentication Failures](authentication.md#invalid-state-or-missing-state). |
+| `issuer-mismatch` | A token's issuer differs from the [Issuer](../configure/settings.md#issuer) setting. |
+| `jwt-validation-failed`, `jwt-verification-failed`, `jwt-claims-invalid` | An ID token failed its signature or claim checks. See [Token Validation Errors](tokens.md). |
+| `aggregated-claim-jwt-validation-failed`, `aggregated-jwt-not-verified` | A claim from another source couldn't be validated, or wasn't, because the JWKS URI isn't set. |
+| `jwks-not-configured`, `jwks-not-configured-insecure` | The [JWKS URI](../configure/settings.md#jwks-uri) isn't set, so token signatures can't be verified. |
+| `jwks-fetch-failed`, `jwks-invalid-format`, `jwks-keys-expired` | The IDP's keys couldn't be fetched, weren't usable, or expired before a refresh succeeded. |
+| `backchannel-logout-success`, `backchannel-logout-failed`, `logout-token-invalid` | A [back-channel logout](../configure/settings.md#back-channel-logout) ended a user's sessions, or its logout token was refused. |
+| `discovery-import` | Settings were imported from a discovery document, with the fields it filled and the ones constants kept. |
+| `ssl-bypass-warning` | A request was sent with [Disable SSL Verify](../configure/settings.md#disable-ssl-verify) on. |
+
+With [Verbose Logging](../configure/settings.md#verbose-logging) on, routine steps are logged too: `authentication-url-built`, `token-request`, `token-refresh` and `userinfo-request`.
+
+Log types were renamed in 3.13.0; older entries are listed under their new names.
+
+### WordPress's Debug Log
+
+PHP errors and notices go to WordPress's own debug log, not the plugin's:
+
 ```php
-// Add to wp-config.php
-define('WP_DEBUG', true);
-define('WP_DEBUG_LOG', true);
-define('WP_DEBUG_DISPLAY', false);
+// In wp-config.php.
+define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );
+define( 'WP_DEBUG_DISPLAY', false );
 ```
 
-**3. Check debug.log:**
-```bash
-tail -f wp-content/debug.log
-```
-
----
-
-### Understanding Log Messages
-
-**Common log entries:**
-
-- **"Authentication request started"** - User clicked login button
-- **"Retrieved authentication token"** - Got token from IDP
-- **"Retrieved user claim"** - Got user information from IDP
-- **"Existing user found"** - Matched to WordPress user
-- **"New user created"** - Created new WordPress account
-- **"User logged in"** - Authentication complete
-
-**Error indicators:**
-- "Token validation failed"
-- "User creation failed"
-- "Authentication failure"
+Then watch `wp-content/debug.log`.
 
 ---
 

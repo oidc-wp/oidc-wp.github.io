@@ -1342,13 +1342,10 @@ Enable simple logging for debugging authentication issues.
 
 **Notes:**
 
-- **Log Location**:
-  - View logs at Settings > OpenID Connect Client > Logs section
-  - Logs stored as WordPress option in database
-- **⚠️ Performance Warning**:
-  - Logs can grow large and impact database performance
-  - Only enable when actively troubleshooting
-  - Disable after resolving issues
+- View the log on the **Logs** page (**Settings > OpenID Connect Client > Logs**), also linked from the Logs tab. See [The Logs Page](../troubleshooting/index.md#the-logs-page).
+- Only errors and notable events are logged; [Verbose Logging](#verbose-logging) adds routine steps.
+
+**Related Settings:** [Log Limit](#log-limit), [Verbose Logging](#verbose-logging)
 
 <!-- /setting: enable_logging -->
 
@@ -1366,20 +1363,16 @@ Maximum number of log entries to keep in the database.
 | Environment Variable | `OIDC_LOG_LIMIT` |
 | Location | Settings > OpenID Connect Client > Logs > Log Settings |
 | Default Value | `10000` |
-| Example Value | `100` — Keep last 100 entries<br>`1000` — Keep last 1000 entries (default)<br>`5000` — Keep last 5000 entries |
+| Example Value | `1000` — the newest 1,000 entries<br>`10000` — the newest 10,000 entries (default) |
 {: .setting }
 
 <!-- /setting-table: log_limit -->
 
 **Notes:**
 
-- Logs are stored in `wp_options` table
-- Older entries are automatically deleted when limit is reached
-- Reducing this value doesn't immediately delete old logs (next log event will trim)
-- **Recommendations**:
-  - **Most sites:** Keep default (1000)
-  - **High-traffic sites:** Consider reducing to 100-500
-  - **Active debugging:** Temporarily increase to 5000
+- The default changed from 1,000 to 10,000 in 3.13.0. Sites that saved their settings before keep their value.
+- Logs are kept in their own database table, and older entries are removed as new ones are added.
+- Lowering the limit removes the extra entries the next time something is logged.
 
 <!-- /setting: log_limit -->
 
