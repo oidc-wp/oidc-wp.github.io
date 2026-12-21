@@ -33,7 +33,7 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 
 ### 3. Configure Basic Settings
 
-Go to **Settings > OpenID Connect Client** in WordPress admin.
+Go to **Settings > OpenID Connect Client** in WordPress admin. The **Documentation** link beside the Settings and Logs buttons at the top of the page opens this site.
 
 1. **URLs** tab: copy the **Redirect URI** and register it with your IDP as the client's redirect URI.
 2. **Connection** tab:
