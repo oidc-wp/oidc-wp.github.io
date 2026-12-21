@@ -12,10 +12,10 @@ nav_order: 7
 
 **Solutions:**
 1. **Check token refresh (since 3.12.0):**
-   - With Token Refresh Enable on (the default), users are logged out when their access token expires and the IDP rejects the refresh
+   - With Enable Refresh Token on (the default), users are logged out when their access token expires and the IDP rejects the refresh
    - Enable logging and look for `request_new_tokens` entries followed by an error
    - IDPs that don't send a new refresh token with each refresh (such as Google, Salesforce and AWS Cognito) logged users out at the second refresh before 3.12.1. Update the plugin
-   - If your IDP rejects refresh requests, fix its refresh token settings or turn off Token Refresh Enable. See [Token Refresh Enable](../configure/settings.md#token-refresh-enable)
+   - If your IDP rejects refresh requests, fix its refresh token settings or turn off Enable Refresh Token. See [Enable Refresh Token](../configure/settings.md#enable-refresh-token)
 
 2. **Check WordPress session settings:**
    - WordPress sessions are separate from IDP tokens

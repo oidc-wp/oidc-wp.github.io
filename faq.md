@@ -184,7 +184,7 @@ Common causes and solutions:
 
 ### 2. State Not Found or Expired
 - **Issue:** OAuth state timeout or cache issue
-- **Solution:** Increase State Time Limit or check object caching
+- **Solution:** Increase [State time limit](configure/settings.md#state-time-limit) or check object caching
 - **See:** [State not found troubleshooting](troubleshooting/authentication.md#invalid-state-or-missing-state)
 
 ### 3. SSL Certificate Problems

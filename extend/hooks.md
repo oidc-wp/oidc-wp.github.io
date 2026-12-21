@@ -545,7 +545,7 @@ add_action('openid-connect-generic-state-expired', function($state) {
 
 **Notes:**
 - Default state timeout is 180 seconds (3 minutes)
-- Can be increased via "State Time Limit" setting
+- Can be increased with the [State time limit](../configure/settings.md#state-time-limit) setting
 - Common causes:
   - User takes too long at IDP login screen
   - Multi-factor authentication delays
@@ -602,7 +602,7 @@ add_filter('openid-connect-generic-new-state-value', function($state_value, $cli
 
 **Notes:**
 - State is stored as a transient with the state hash as the key
-- State lifetime is determined by "State Time Limit" setting (default 180 seconds)
+- State lifetime is determined by the [State time limit](../configure/settings.md#state-time-limit) setting (default 180 seconds)
 - Keep state data small - large data can cause issues
 - State is deleted after successful authentication
 - Use for temporary tracking only, not long-term storage

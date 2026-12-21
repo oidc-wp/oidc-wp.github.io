@@ -49,7 +49,7 @@ This will provide all of the endpoints needed for configuring the plugin, as wel
 2. Enter the "Client ID" & "Client Secret Key" into the plugin settings screen.
 3. Enter in the "OpenID Scopes" with the recommended list of `email profile openid offline_access`.
 4. Enter in all of the endpoints as found when viewing the client configuration endpoint URL.
-5. "Identity Key" work when using `email`.
+5. "Username Key" works when using `email`.
 6. "Nickname Key" can be configured with `preferred_username`, `name`, or `sub` as they are generally all valid claims. You can confirm these in the client configuration endpoint.
 7. "Email Formatting" should work as `{email}`.
 8. "Display Name Formatting" should work as `{given_name} {family_name}` but confirm these claims exist int eh client configuration endpoint.

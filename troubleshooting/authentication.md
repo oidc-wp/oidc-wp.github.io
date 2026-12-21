@@ -41,8 +41,8 @@ nav_order: 2
    - See [Hooks & Filters Reference](../extend/hooks.md)
 
 3. **Change user identity method:**
-   - Try different Identity Key value
-   - Settings > OpenID Connect Client > Identity Key
+   - Try a different Username Key value
+   - Settings > OpenID Connect Client > Users > Username Key
    - **Try**: `sub`, `email`, or `preferred_username`
 
 ---
@@ -75,7 +75,7 @@ nav_order: 2
 
 **Solutions:**
 1. **Increase state time limit:**
-   - Settings > OpenID Connect Client > State Time Limit
+   - Settings > OpenID Connect Client > Advanced > State time limit
    - **Default**: 180 seconds (3 minutes)
    - **Try**: 300-600 seconds (5-10 minutes)
 
