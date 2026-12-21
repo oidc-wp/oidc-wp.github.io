@@ -1071,7 +1071,7 @@ Whether only logged-in users can see the site.
 <!-- setting: enforce_privacy -->
 ### Enforce Privacy
 
-Require users to be logged in to access any part of the site.
+A simple privacy option for sites with basic needs: visitors who aren't logged in are sent to log in, instead of seeing the site.
 
 <!-- setting-table: enforce_privacy -->
 
@@ -1088,20 +1088,32 @@ Require users to be logged in to access any part of the site.
 {: .warning-title }
 > Security Implications
 >
-> - Privacy mode is not a security feature: it sends visitors who aren't logged in to the login page instead of showing pages and feeds.
-> - Don't rely on it to protect sensitive content. Uploaded files, for example, are served by the web server without WordPress, so their URLs stay public.
+> - Privacy mode is not a security feature. Don't rely on it to protect sensitive content: uploaded files, for example, are served by the web server without WordPress, so their URLs stay public.
+> - Sites that need more protection, or less, should use a dedicated plugin.
 
-**When to Use:**
+**What It Covers:**
 
-- Your site should only be accessible to authenticated users
-- You're building an intranet or private application
-- All content is private
+For visitors who aren't logged in:
+
+- Pages and feeds send them to log in first.
+- The REST API refuses their requests with a 401 (`rest_not_logged_in`), including the `/wp-json/` index, each request in a batch, and each embedded response. WordPress counts a cookie login for a REST request only when it sends a nonce (`X-WP-Nonce`), so theme or plugin scripts without one are refused too. Preflight `OPTIONS` requests are still answered.
+- Comments, pingbacks and trackbacks are closed, and the XML-RPC pingback methods are turned off.
+
+**What It Doesn't Cover:**
+
+- Uploaded files, which the web server serves without WordPress.
+- WPGraphQL, which has its own setting to allow only logged-in users, under **GraphQL > Settings**.
+- Features other plugins offer to visitors who aren't logged in, such as forms, WooCommerce's `wc-ajax` requests and `admin-post.php` handlers.
 
 **Notes:**
 
-- **Exceptions**:
-  - The login page is always accessible
-  - May conflict with some plugins that need public access
+- **Who counts as logged in**: any account on the site. On multisite, any user of the network counts, including members of other sites and users with no role on this one. With **Anyone can register**, [Create user if does not exist](#create-user-if-does-not-exist) or multisite signup on, anyone who can make an account gets in. Sites that need membership or role checks should use a dedicated plugin.
+- **Multisite**: `wp-signup.php` and `wp-activate.php` show the theme's header and footer, with its menus and widgets, to visitors who aren't logged in.
+- **Caches**: after turning privacy mode on, purge page caches and CDNs, which keep serving pages cached while the site was public.
+- **Feeds**: the "Private site" text in feeds is only a fallback. A site that removes the redirect to the login page still shows feed titles, links, authors and dates.
+- **Keeping pages public**: the [`openid-connect-generic-private-site-allowed-public`](../extend/hooks.md#openid-connect-generic-private-site-allowed-public) filter keeps chosen pages public, and [`openid-connect-generic-private-site-rest-allowed-public`](../extend/hooks.md#openid-connect-generic-private-site-rest-allowed-public) chosen REST requests. Only `true` makes a request public.
+- The login page is always available.
+- REST API refusals, comment and pingback closing, and the public-page filters are new in 3.13.0.
 
 <!-- /setting: enforce_privacy -->
 
