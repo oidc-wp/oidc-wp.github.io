@@ -447,6 +447,33 @@ add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $
 
 ---
 
+### `openid-connect-generic-no-state-provided`
+
+**Type:** Action
+**Purpose:** React to a login response from the IDP that has an authorization code but no `state`.
+
+**Parameters:** None
+
+**Use Cases:**
+- Log or count failed logins caused by a missing state
+- Spot an IDP configuration that drops the `state` parameter
+
+**Example: Log Responses Without a State**
+```php
+add_action( 'openid-connect-generic-no-state-provided', function () {
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+	error_log( 'OIDC: login response without a state from ' . $ip );
+} );
+```
+
+**Notes:**
+- The login then fails with the `missing-state` error ("Missing state."). See [Invalid state or Missing state](../troubleshooting/authentication.md#invalid-state-or-missing-state).
+- Every login the plugin starts sends a state, so a response without one usually means the IDP dropped it, or someone opened the redirect URI directly.
+
+**Related Hooks:** [`openid-connect-generic-state-not-found`](#openid-connect-generic-state-not-found), [`openid-connect-generic-state-expired`](#openid-connect-generic-state-expired)
+
+---
+
 ### `openid-connect-generic-state-not-found`
 
 **Type:** Action
@@ -1033,6 +1060,52 @@ add_filter('openid-connect-generic-settings-fields', function($fields) {
 
 ---
 
+### `openid-connect-generic-settings`
+
+**Type:** Filter
+**Purpose:** Change any of the plugin's settings in code, for every request, before the plugin uses them.
+
+**Parameters:**
+- `$settings` (`OpenID_Connect_Generic_Option_Settings`) - The settings object. Read and change settings as properties, such as `$settings->client_id`.
+
+**Return:** The settings object.
+
+**Use Cases:**
+- Take settings from the server environment instead of the database
+- Give every site in a multisite network the same settings
+- Use different settings on staging and production
+
+**Example 1: Settings from Environment Variables**
+```php
+add_filter( 'openid-connect-generic-settings', function ( $settings ) {
+	$client_id = getenv( 'OIDC_CLIENT_ID' );
+	if ( false !== $client_id && '' !== $client_id ) {
+		$settings->client_id = $client_id;
+	}
+	return $settings;
+} );
+```
+
+**Example 2: The Same Settings on Every Site of a Network**
+```php
+// In a must-use plugin, so it runs for every site in the network.
+add_filter( 'openid-connect-generic-settings', function ( $settings ) {
+	$settings->login_type   = 'button';
+	$settings->identity_key = 'preferred_username';
+	$settings->nickname_key = 'preferred_username';
+	return $settings;
+} );
+```
+
+**Notes:**
+- Runs on WordPress's `init` action, so add the filter earlier: in a plugin, a must-use plugin or a theme's `functions.php`.
+- On the settings page, settings show the filtered values, and saving the page stores them in the database.
+- For values that admins shouldn't change, [constants](../configure/constants.md) are simpler: a setting defined as a constant can't be changed on the settings page.
+
+**Related Hooks:** [`openid-connect-generic-settings-fields`](#openid-connect-generic-settings-fields)
+
+---
+
 ## Utility Hooks
 
 ### `openid-connect-generic-cron-daily`
@@ -1086,11 +1159,11 @@ Limited usefulness due to plugin architecture changes. You can only modify `firs
 
 ### `openid-connect-generic-cookie-redirect-url`
 
-**Status:** Removed in version 3.8.3
+**Status:** Deprecated since 3.8.2. It still runs, with a deprecation notice.
 **Replacement:** Use [openid-connect-generic-client-redirect-to](#openid-connect-generic-client-redirect-to)
 
-**Why Removed:**
-Plugin no longer uses cookies for state management. State is now stored in transients for better security and compatibility.
+**Why Deprecated:**
+The plugin no longer uses a cookie to remember where to send users after login; it stores that with the login state.
 
 ## Getting Help
 

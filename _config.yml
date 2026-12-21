@@ -9,6 +9,7 @@ plugins:
   - jekyll-redirect-from
   - jekyll-relative-links
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 permalink: pretty
 relative_links:
@@ -35,6 +36,13 @@ gh_edit_link_text: "Edit this page on GitHub"
 gh_edit_repository: https://github.com/oidc-wp/oidc-wp.github.io
 gh_edit_branch: main
 gh_edit_view_mode: edit
+
+# Link previews (Open Graph and Twitter cards) show the plugin's banner.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/banner-1544x500.jpg
 
 exclude:
   - README.md

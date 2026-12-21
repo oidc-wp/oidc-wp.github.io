@@ -6,14 +6,11 @@ permalink: /
 
 # OpenID Connect Generic Client
 
-A simple client that provides SSO or opt-in authentication against a generic OAuth2 Server implementation.
+Log in to WordPress with any OpenID Connect provider.
 
 ## Description
 
-This plugin allows to authenticate users against OpenID Connect OAuth2 API with Authorization Code Flow.
-Once installed, it can be configured to automatically authenticate users (SSO), or provide a "Login with OpenID Connect"
-button on the login form. After consent has been obtained, an existing user is automatically logged into WordPress, while
-new users are created in WordPress database.
+The plugin lets people log in to WordPress through an OpenID Connect identity provider (IDP), using the Authorization Code Flow. It can send everyone straight to the IDP (Auto Login), or add a "Login with OpenID Connect" button to the login form. Once the IDP has authenticated someone, the plugin logs them in to their WordPress account, and by default creates one if they don't have one yet (see [Create user if does not exist](configure/settings.md#create-user-if-does-not-exist)).
 
 ## Quick Start
 
