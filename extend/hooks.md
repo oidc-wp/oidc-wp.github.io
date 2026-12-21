@@ -1489,6 +1489,12 @@ add_filter(
 );
 ```
 
+## Building on the Plugin
+
+Hooks are part of the plugin's supported API. For the rest of it, and what's internal, see [Building on the Plugin](building-on-the-plugin.md).
+
+---
+
 ## Getting Help
 
 **For hook-specific questions:**
