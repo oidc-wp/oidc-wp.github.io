@@ -33,17 +33,19 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 
 ### 3. Configure Basic Settings
 
-1. Go to **Settings > OpenID Connect Client** in WordPress admin
-2. Enter your IDP information:
-   - Client ID
-   - Client Secret
-   - **Scope (typically**: `openid email profile`)
-   - Login Endpoint URL
-   - Userinfo Endpoint URL
-   - Token Validation Endpoint URL
-3. Choose **Login Type**:
-   - **Button** - Adds "Login with OpenID Connect" button to `wp-login.php`
-   - **Auto Login (SSO)** - Automatically redirects to IDP
+Go to **Settings > OpenID Connect Client** in WordPress admin.
+
+1. **URLs** tab: copy the **Redirect URI** and register it with your IDP as the client's redirect URI.
+2. **Connection** tab:
+   - Enter the **Client ID** and **Client Secret Key**, and the **OpenID Scope** (typically `openid email profile`).
+   - Enter the endpoints, or enter your IDP's discovery document address and click **Load Configuration** to fill them in: Login Endpoint URL, Token Validation Endpoint URL, Userinfo Endpoint URL and JWKS URI.
+3. **Login** tab: choose the **Login Type**:
+   - **OpenID Connect button on login form** - Adds a "Login with OpenID Connect" button to `wp-login.php`
+   - **Auto Login - SSO** - Sends users straight to the IDP
+   - **Shortcode Only** - No button on the login form; place it with the [shortcode](extend/shortcodes.md)
+
+   The tab's **Preview** shows the login button as it will look.
+4. Save the settings.
 
 ### 4. Test Authentication
 
@@ -55,7 +57,7 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 
 ### Next Steps
 
-- **[Configure all settings](configure/settings.md)** - Explore 31+ configuration options
+- **[Configure all settings](configure/settings.md)** - Explore all 39 settings
 - **[Set up environment variables](configure/constants.md)** - Use constants for production
 - **[Customize with hooks](extend/hooks.md)** - Extend authentication behavior
 - **[Troubleshoot issues](troubleshooting/index.md)** - Common problems & solutions
@@ -69,7 +71,7 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 You're a WordPress administrator setting up authentication.
 
 **Start here:**
-- **[Settings Reference](configure/settings.md)** - Understand all 34 plugin settings
+- **[Settings Reference](configure/settings.md)** - Understand all 39 plugin settings
 - **[Environment Variables & Constants](configure/constants.md)** - Lock down settings for production
 - **[Identity Provider Configuration](identity-providers/index.md)** - General IDP setup guidance
 - **[Troubleshooting Common Issues](troubleshooting/index.md)** - Fix authentication problems

@@ -17,7 +17,7 @@ nav_order: 5
    - Or add IDP's CA certificate to server's trusted store
 
 2. **Development only - Disable SSL Verify:**
-   - Settings > OpenID Connect Client > Disable SSL Verify
+   - Settings > OpenID Connect Client > Advanced > Disable SSL Verify
    - **Only works with:** `WP_DEBUG=true` and `WP_ENVIRONMENT_TYPE=local`
    - **Automatically disabled in production**
 
@@ -40,7 +40,7 @@ nav_order: 5
 
 **Solutions:**
 1. **Enable Allow Internal IDP:**
-   - Settings > OpenID Connect Client > Allow Internal IDP
+   - Settings > OpenID Connect Client > Advanced > Allow Internal IDP
    - **Security warning:** Only enable for legitimate internal IDPs
 
 2. **Use public URLs:**

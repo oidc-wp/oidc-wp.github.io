@@ -14,7 +14,7 @@ nav_order: 2
 1. **Check scope configuration:**
    - Ensure `openid` scope is included (required)
    - Add `email` and `profile` scopes
-   - Settings > OpenID Connect Client > OpenID Scope
+   - Settings > OpenID Connect Client > Connection > OpenID Scope
 
 2. **Verify IDP permissions:**
    - Check that your IDP app has permission to read user data
@@ -32,7 +32,7 @@ nav_order: 2
 
 **Solutions:**
 1. **Enable Link Existing Users:**
-   - Settings > OpenID Connect Client > User Settings
+   - Settings > OpenID Connect Client > Users
    - Check "Link Existing Users"
    - This automatically links matching accounts
 
@@ -68,7 +68,7 @@ nav_order: 2
 
 **Cause:** The login state is missing, expired, already used, or was started in a different browser. Since 3.11.4 the state is tied to the browser that started the login with a cookie, named `wordpress_openid_connect_generic_browser` since 3.11.6 (`wp-openid_connect_generic_browser` in 3.11.5, `openid-connect-generic-browser` in 3.11.4).
 
-**Find the cause:** enable logging (Settings > OpenID Connect Client > Enable Logging), try the login again, and look for a log entry of type `invalid-state` (3.11.5 and later). It says which check failed:
+**Find the cause:** enable logging (Settings > OpenID Connect Client > Logs > Enable Logging), try the login again, and look for a log entry of type `invalid-state` (3.11.5 and later). It says which check failed:
 - "State not found or expired." - see solutions 1, 2 and 4
 - "Browser cookie missing from the request." - see solution 3
 - "Browser cookie does not match the state." or "State is not linked to a browser." - the login was finished in a different browser, or the login page was served from a cache

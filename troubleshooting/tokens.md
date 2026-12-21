@@ -12,7 +12,7 @@ nav_order: 3
 
 **Solutions:**
 1. **Check issuer configuration:**
-   - Settings > OpenID Connect Client > Issuer
+   - Settings > OpenID Connect Client > Connection > Issuer
    - Leave blank to auto-derive from Login Endpoint URL
    - Or set explicitly to match IDP's issuer claim
 
@@ -37,7 +37,7 @@ nav_order: 3
 
 **Solutions:**
 1. **Configure JWKS URI:**
-   - Settings > OpenID Connect Client > JWKS URI
+   - Settings > OpenID Connect Client > Connection > JWKS URI
    - Find endpoint in IDP's `.well-known/openid-configuration`
    - **Usually**: `https://your-idp.com/.well-known/jwks.json`
 
@@ -57,7 +57,7 @@ nav_order: 3
 4. **Check Allow Internal IDP setting:**
    - If JWKS endpoint is on internal network
    - Enable "Allow Internal IDP" setting
-   - Settings > OpenID Connect Client > Allow Internal IDP
+   - Settings > OpenID Connect Client > Advanced > Allow Internal IDP
 
 ---
 
@@ -86,7 +86,7 @@ nav_order: 3
 
 **Solutions:**
 1. **Verify Client ID:**
-   - Settings > OpenID Connect Client > Client ID
+   - Settings > OpenID Connect Client > Connection > Client ID
    - Must exactly match Client ID configured in IDP
    - Case-sensitive, no extra spaces
 

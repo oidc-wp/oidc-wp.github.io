@@ -22,7 +22,7 @@ nav_order: 7
    - **Default**: 2 days (can be extended with plugins)
 
 3. **Disable Redirect on Logout:**
-   - Settings > OpenID Connect Client > Redirect on Logout
+   - Settings > OpenID Connect Client > Users > Redirect to the login screen when session is expired
    - Uncheck if users are being logged out too aggressively
 
 ---

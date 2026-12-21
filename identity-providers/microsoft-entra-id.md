@@ -20,7 +20,7 @@ The settings outline in this guide are a starting point reference of a known wor
 
 In the Microsoft Entra admin center, register the plugin as an application under **App registrations**. Microsoft's guide covers each step: [Register an application in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app). When you register it:
 
-- **Platform**: add a **Web** platform, with the plugin's redirect URI (shown on the plugin's settings page) as its redirect URI.
+- **Platform**: add a **Web** platform, with the plugin's redirect URI (on the settings page's **URLs** tab) as its redirect URI.
 - **Client secret**: create one under **Certificates & secrets**, and copy its value right away; it isn't shown again.
 - **Permissions**: the delegated `openid`, `profile`, `email` and `offline_access` permissions.
 

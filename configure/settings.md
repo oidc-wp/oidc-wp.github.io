@@ -413,6 +413,37 @@ Use an alternate redirect URI method instead of admin-ajax.
 
 ---
 
+## URLs
+
+Read-only addresses to give your IDP, with a copy button for each. They're not settings, so they have no constants.
+
+### Redirect URI
+
+Where the IDP sends users back after they log in. Register it with your IDP as the client's redirect URI (also called the callback URL).
+
+- Usually `https://example.com/wp-admin/admin-ajax.php?action=openid-connect-authorize`.
+- With [Alternate Redirect URI](#alternate-redirect-uri) it's `https://example.com/openid-connect-authorize`. It changes once you save that setting.
+- The [`openid-connect-generic-redirect-uri`](../extend/hooks.md#openid-connect-generic-redirect-uri) filter can change it.
+
+### Post Logout Redirect URI
+
+Where users go after logging out of WordPress, for IDPs that only accept registered addresses after logout (with an [End Session Endpoint URL](#end-session-endpoint-url) set).
+
+- With [Login Type](#login-type) **Auto Login**, the home page.
+- Otherwise the login page, such as `https://example.com/wp-login.php?loggedout=true&wp_lang=en_US`. `wp_lang` is each user's language, so register the address for each language your users have.
+- With WooCommerce active, a **WooCommerce Post Logout Redirect URI** is listed too: where users go after logging out from My Account.
+- A logout link with `redirect_to` sends users to that address instead. If your IDP allows wildcards, you can register `https://example.com/*` in place of these addresses.
+
+### Back-Channel Logout URL
+
+Where the IDP sends logout tokens, for [Back-Channel Logout](#back-channel-logout): `https://example.com/wp-admin/admin-ajax.php?action=openid-connect-backchannel-logout`. It only works while that setting is on.
+
+### Login Link
+
+A link that starts a login with the IDP from anywhere, such as a menu item or the IDP's application launch URL: `https://example.com/wp-login.php?force_redirect=1`. Add `redirect_to` with a page's address to send users there after they log in.
+
+---
+
 ## Login
 
 How people log in: the login type, the login button, and logins with a WordPress password.

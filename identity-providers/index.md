@@ -54,7 +54,7 @@ Every identity provider has a different admin interface, but the general process
    - **Name**: "WordPress" or your site name
 
 3. **Configure redirect URI**
-   - **Get from**: WordPress Admin > Settings > OpenID Connect Client (shown at top of page)
+   - **Get from**: **Settings > OpenID Connect Client**, on the **URLs** tab
    - **Usually**: `https://example.com/wp-admin/admin-ajax.php?action=openid-connect-authorize`
    - **Or with Alternate Redirect URI**: `https://example.com/openid-connect-authorize`
 
@@ -126,6 +126,8 @@ https://{your-domain}.okta.com/.well-known/openid-configuration
 - `jwks_uri` → JWKS URI
 - `end_session_endpoint` → End Session Endpoint URL
 - `issuer` → Issuer (if needed)
+
+On the settings page's **Connection** tab, enter the discovery document's address and click **Load Configuration** to fill in these fields. Fields set by [constants](../configure/constants.md) are left alone, and the import says which; the import can be hidden with `OIDC_HIDE_DISCOVERY_IMPORT`.
 
 ---
 

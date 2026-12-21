@@ -83,7 +83,7 @@ To test the plugin by hand, use any local WordPress site and link your clone int
 ln -s "$PWD" /path/to/wordpress/wp-content/plugins/openid-connect-generic
 ```
 
-Then activate it in WP Admin. Your identity provider must allow the redirect URI shown on the plugin's settings page.
+Then activate it in WP Admin. Your identity provider must allow the redirect URI shown on the settings page's **URLs** tab.
 
 ## Pull requests
 

@@ -14,7 +14,7 @@ nav_order: 6
 
 **Solutions:**
 1. **Check Login Type:**
-   - Settings > OpenID Connect Client > Login Type
+   - Settings > OpenID Connect Client > Login > Login Type
    - Change from "Auto Login" to "OpenID Connect button"
 
 2. **Test with default theme:**
@@ -36,7 +36,7 @@ nav_order: 6
 
 **Solutions:**
 1. **Try Alternate Redirect URI:**
-   - Settings > OpenID Connect Client > Alternate Redirect URI
+   - Settings > OpenID Connect Client > Connection > Alternate Redirect URI
    - Check the box
    - **Important:** Visit Settings > Permalinks and click Save (flush rewrites)
 
@@ -45,7 +45,7 @@ nav_order: 6
    - Update in your IDP application configuration
 
 3. **Check Enforce Privacy:**
-   - Settings > OpenID Connect Client > Enforce Privacy
+   - Settings > OpenID Connect Client > Site Privacy > Enforce Privacy
    - If enabled, may cause loops with certain plugins
 
 4. **Disable conflicting plugins:**
@@ -60,7 +60,7 @@ nav_order: 6
 
 **Solutions:**
 1. **Enable Redirect Back to Origin:**
-   - Settings > OpenID Connect Client > Redirect Back to Origin Page
+   - Settings > OpenID Connect Client > Users > Redirect Back to Origin Page
    - Users return to page where they clicked login
 
 2. **Use redirect hook:**

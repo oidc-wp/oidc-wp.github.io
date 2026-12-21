@@ -1233,7 +1233,7 @@ add_filter(
 **Notes:**
 - Since 3.12.0.
 - This changes only the URI that is sent. Requests to it must still reach the plugin's callback, and your IDP must allow it.
-- The redirect URI shown at the top of Settings > OpenID Connect Client includes this filter.
+- The redirect URI shown on the settings page's **URLs** tab includes this filter.
 
 **Related Hooks:** [openid-connect-generic-auth-url](#openid-connect-generic-auth-url), [openid-connect-generic-client-redirect-to](#openid-connect-generic-client-redirect-to)
 
