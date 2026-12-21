@@ -6,7 +6,7 @@ has_children: true
 
 # Identity Provider Configuration
 
-Guidance for connecting the OpenID Connect Generic plugin to various identity providers.
+Guidance for connecting the plugin to various identity providers.
 
 **For WordPress Administrators:** This guide helps you understand the plugin's configuration needs and points you to IDP-specific setup guides.
 

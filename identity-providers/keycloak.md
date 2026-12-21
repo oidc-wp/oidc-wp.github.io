@@ -15,7 +15,7 @@ nav_order: 1
 
 ## Overview
 
-The settings outline in this guide are a starting point reference of a known working Keycloak OpenID Connect Client configuration for the OpenID Connect Generic plugin. As with all Identity Providers many other configuration options within the platform could effect how these settings work. This setup was performed using the Keycloak on Docker setup with a basic setup and creating a new realm, not using the default `Master` realm.
+The settings outline in this guide are a starting point reference of a known working Keycloak OpenID Connect Client configuration for the plugin. As with all Identity Providers many other configuration options within the platform could effect how these settings work. This setup was performed using the Keycloak on Docker setup with a basic setup and creating a new realm, not using the default `Master` realm.
 
 ## Keycloak OpenID Connect Client Configuration
 
@@ -36,7 +36,7 @@ Setup the Assigned Default and Assigned Optional Scopes with a minimum of Assign
 
 ![Client Scopes Configuration](/assets/images/5_configure_client_scopes.png)
 
-## WordPress OpenID Connect Generic Plugin Configuration
+## Configure the Plugin
 
 When setting up the plugin on the WordPress site most of the key client configuration can be found from the Keycloak Realm OpenID Connect configuration endpoint.
 

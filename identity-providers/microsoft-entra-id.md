@@ -14,7 +14,7 @@ nav_order: 2
 
 ## Overview
 
-The settings outline in this guide are a starting point reference of a known working Microsoft Entra ID application setup for OpenID Connect Clients for use with the OpenID Connect Generic plugin. As with all Identity Providers many other configuration options within the platform could effect how these settings work.
+The settings outline in this guide are a starting point reference of a known working Microsoft Entra ID application setup for OpenID Connect Clients for use with the plugin. As with all Identity Providers many other configuration options within the platform could effect how these settings work.
 
 ## Microsoft Entra ID Setup
 
@@ -24,7 +24,7 @@ In the Microsoft Entra admin center, register the plugin as an application under
 - **Client secret**: create one under **Certificates & secrets**, and copy its value right away; it isn't shown again.
 - **Permissions**: the delegated `openid`, `profile`, `email` and `offline_access` permissions.
 
-## WordPress OpenID Connect Generic Plugin Configuration
+## Configure the Plugin
 
 When setting up the plugin on the WordPress site most of the key client configuration can be found from the Microsoft Entra ID OpenID Connect configuration endpoint.
 

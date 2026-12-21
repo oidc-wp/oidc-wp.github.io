@@ -6,7 +6,7 @@ has_children: true
 
 # Troubleshooting Common Issues
 
-Solutions to common problems when configuring and using the OpenID Connect Generic plugin.
+Solutions to common problems when configuring and using the plugin.
 
 **For WordPress Administrators:** This guide helps you diagnose and fix authentication issues, configuration problems, and integration challenges.
 

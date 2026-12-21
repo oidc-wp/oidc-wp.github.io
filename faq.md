@@ -5,7 +5,7 @@ nav_order: 6
 
 # Frequently Asked Questions
 
-Quick answers to common questions about the OpenID Connect Generic plugin.
+Quick answers to common questions about the plugin.
 
 **Related Documentation:**
 - [Quick Start](index.md#quick-start) - Get started in 5 minutes
@@ -35,7 +35,7 @@ this module leverages WordPress's `admin-ajax.php` endpoint as an easy way to pr
 HTML, but this will naturally involve a query string. Fortunately, this plugin provides a setting that will make use of
 an alternate redirect URI that does not include a query string.
 
-On the settings page for this plugin (Dashboard > Settings > OpenID Connect Generic) there is a checkbox for
+On the plugin's settings page (**Settings > OpenID Connect Client**) there is a checkbox for
 **Alternate Redirect URI**. When checked, the plugin will use the Redirect URI
 `https://example.com/openid-connect-authorize`.
 

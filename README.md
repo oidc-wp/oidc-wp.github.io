@@ -28,6 +28,8 @@ Fixes to the live documentation go to `main`, and are merged into any open `rele
 - Write in the second person ("you"); community guides included.
 - Name products by their current names, adding the old name where people search for it: Microsoft Entra ID (formerly Azure AD).
 - Screenshots need alt text that describes what they show.
+- Call it "the plugin". Use the full name, **OpenID Connect Generic Client**, only where readers must match it exactly: search terms and quoted messages. Link to WordPress.org only in install steps.
+- Write settings paths as the menu shows them: **Settings > OpenID Connect Client**.
 
 ### Callouts
 

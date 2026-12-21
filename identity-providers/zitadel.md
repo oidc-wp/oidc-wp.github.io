@@ -15,7 +15,7 @@ nav_order: 4
 
 ## Overview
 
-This guide is a starting point for a known working ZITADEL configuration for the OpenID Connect Generic plugin. It was contributed by [@mffap](https://github.com/mffap) of the ZITADEL team in [#452](https://github.com/oidc-wp/openid-connect-generic/issues/452) and updated for the current plugin settings.
+This guide is a starting point for a known working ZITADEL configuration for the plugin. It was contributed by [@mffap](https://github.com/mffap) of the ZITADEL team in [#452](https://github.com/oidc-wp/openid-connect-generic/issues/452) and updated for the current plugin settings.
 
 The setup was done on [ZITADEL Cloud](https://zitadel.com) with a multi-tenant setup, which requires creating an organization first. For a single-tenant setup, follow the same steps and leave out the organization scope.
 
@@ -34,7 +34,7 @@ Replace `example.com` in the examples below with your site's address.
 4. Click **Create**, and save the Client ID and Client Secret.
 5. On the next screen, enable **Refresh Token** and save.
 
-## WordPress OpenID Connect Generic Plugin Configuration
+## Configure the Plugin
 
 ### Endpoints
 

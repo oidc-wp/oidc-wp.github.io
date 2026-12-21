@@ -6,7 +6,7 @@ nav_order: 1
 
 # Hooks and Filters Reference
 
-Complete reference for all hooks (filters and actions) provided by the OpenID Connect Generic plugin.
+Complete reference for all hooks (filters and actions) provided by the plugin.
 
 **For Site Developers:** This guide shows you how to extend and customize the plugin's authentication behavior using WordPress hooks.
 

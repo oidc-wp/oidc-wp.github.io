@@ -15,7 +15,7 @@ nav_order: 3
 
 ## Overview
 
-This guide is a starting point: a known working Amazon Cognito configuration for the OpenID Connect Generic plugin, contributed by the user community. As with any identity provider, other options in Cognito can affect how these settings work.
+This guide is a starting point: a known working Amazon Cognito configuration for the plugin, contributed by the user community. As with any identity provider, other options in Cognito can affect how these settings work.
 
 ## Create the User Pool
 

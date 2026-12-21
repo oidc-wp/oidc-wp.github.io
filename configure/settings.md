@@ -6,7 +6,7 @@ nav_order: 1
 
 # Settings Reference
 
-Complete reference for all OpenID Connect Generic plugin settings.
+Complete reference for all of the plugin's settings.
 
 **For WordPress Administrators:** This guide explains every configuration option available in the plugin settings page (Dashboard > Settings > OpenID Connect Client).
 
