@@ -24,6 +24,7 @@ heading_anchors: true
 aux_links:
   "Plugin on GitHub": https://github.com/oidc-wp/openid-connect-generic
   "WordPress.org": https://wordpress.org/plugins/daggerhart-openid-connect-generic/
+  "Report a Vulnerability": https://github.com/oidc-wp/openid-connect-generic/security/policy
 aux_links_new_tab: true
 
 back_to_top: true
