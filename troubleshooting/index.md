@@ -117,6 +117,8 @@ define( 'OIDC_LOGIN_TYPE', 'button' );
 
 Remove the constant once you've fixed the problem.
 
+To keep a login form address for administrators while Auto Login stays on, see [`openid-connect-generic-auto-login-skip-actions`](../extend/hooks.md#openid-connect-generic-auto-login-skip-actions).
+
 **Method 2: WP-CLI**
 
 ```bash

@@ -611,6 +611,72 @@ add_filter(
 
 ---
 
+### `openid-connect-generic-auto-login-skip-actions`
+
+**Type:** Filter
+**Purpose:** Keep other `wp-login.php` screens working when [Login Type](../configure/settings.md#login-type) is Auto Login, or a login link uses `force_redirect`. Auto Login sends every `wp-login.php` request to the IDP except the actions in this list.
+
+**Parameters:**
+- `$actions` (array) - The `wp-login.php` actions (the `action` query argument) to leave alone. Default `logout` and `postpass`.
+
+**Return:** The array of actions. Add to it; `logout` and `postpass` are always left alone, and a value that isn't an array is ignored.
+
+**Use Cases:**
+- Password resets for accounts that log in with a WordPress password
+- Another plugin's screen on `wp-login.php`, such as a two-factor code
+- A login form address for administrators who log in with a password
+
+**Example 1: Password Resets**
+```php
+add_filter(
+	'openid-connect-generic-auto-login-skip-actions',
+	function ( $actions ) {
+		$actions[] = 'lostpassword'; // The lost password form.
+		$actions[] = 'checkemail'; // "Check your email" after asking for a reset link.
+		$actions[] = 'resetpass'; // The reset link from the email and the new password form.
+		return $actions;
+	}
+);
+```
+
+**Example 2: The Two Factor Plugin**
+```php
+add_filter(
+	'openid-connect-generic-auto-login-skip-actions',
+	function ( $actions ) {
+		$actions[] = 'validate_2fa'; // The code form after logging in.
+		$actions[] = 'revalidate_2fa'; // Confirming the code again for sensitive changes.
+		return $actions;
+	}
+);
+```
+
+**Example 3: A Login Form Address for Administrators**
+```php
+add_filter(
+	'openid-connect-generic-auto-login-skip-actions',
+	function ( $actions ) {
+		$actions[] = 'sso-bypass';
+		return $actions;
+	}
+);
+```
+
+WordPress shows its normal login form for an action it doesn't know, so `https://example.com/wp-login.php?action=sso-bypass` shows the password form while everyone else is sent to the IDP. Anyone can open the address, so limit who can log in with a password with [Password Login](../configure/settings.md#password-login) set to roles and [Roles Allowed to Use a Password](../configure/settings.md#roles-allowed-to-use-a-password).
+
+**Notes:**
+- Since 3.13.0
+- Add the callback in a plugin or the theme's `functions.php`. The plugin reads the list on `init`, so a callback added on `init` or later (such as on `login_init`) is too late.
+- Runs on `wp-login.php` requests that have an `action`, `key` or `checkemail` query argument, when Auto Login is on or the request has `force_redirect`.
+- A request is left alone when its `action` is in the list, or the screen WordPress shows for it is: `checkemail` for a "Check your email" address (`wp-login.php?checkemail=confirm`), and `resetpass` for a reset link with a `key`. Names WordPress uses for the same screen match each other: `rp` and `resetpass`, `lostpassword` and `retrievepassword`. An action WordPress doesn't know is matched by its own name only.
+- Form submissions with a `wp-submit` field, such as the login, lost password and reset password forms, are never redirected, with or without this filter.
+- With Password Login on, users it blocks still can't reset their password, even if `lostpassword` is in the list.
+- On multisite, the lost password and reset password forms go to the main site's `wp-login.php`, so the callback must run there too.
+
+**Related Hooks:** [`openid-connect-generic-auth-url`](#openid-connect-generic-auth-url)
+
+---
+
 ### `openid-connect-generic-remember-me`
 
 **Type:** Filter
