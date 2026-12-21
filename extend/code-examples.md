@@ -22,37 +22,42 @@ Map IDP groups to WordPress roles automatically on every login.
 /**
  * Update user role based on IDP groups claim
  */
-add_action('openid-connect-generic-update-user-using-current-claim', function($user, $user_claim) {
-    // Get groups from IDP claim
-    $user_groups = isset($user_claim['groups']) && is_array($user_claim['groups']) ?
-        $user_claim['groups'] :
-        [];
+add_action(
+	'openid-connect-generic-update-user-using-current-claim',
+	function ( $user, $user_claim ) {
+		// Get groups from IDP claim.
+		$user_groups = isset( $user_claim['groups'] ) && is_array( $user_claim['groups'] ) ?
+		$user_claim['groups'] :
+		array();
 
-    // Define your group-to-role mapping
-    $role_mapping = [
-        'administrator' => ['wordpress-admins', 'it-admins'],
-        'editor'        => ['content-editors', 'marketing'],
-        'author'        => ['content-authors'],
-        'contributor'   => ['guest-authors'],
-    ];
+		// Define your group-to-role mapping.
+		$role_mapping = array(
+			'administrator' => array( 'wordpress-admins', 'it-admins' ),
+			'editor'        => array( 'content-editors', 'marketing' ),
+			'author'        => array( 'content-authors' ),
+			'contributor'   => array( 'guest-authors' ),
+		);
 
-    $assigned_role = 'subscriber'; // Default fallback
+		$assigned_role = 'subscriber'; // Default fallback
 
-    // Find matching role (highest permission wins)
-    foreach ($role_mapping as $role => $groups) {
-        if (array_intersect($user_groups, $groups)) {
-            $assigned_role = $role;
-            break;
-        }
-    }
+		// Find matching role (highest permission wins).
+		foreach ( $role_mapping as $role => $groups ) {
+			if ( array_intersect( $user_groups, $groups ) ) {
+				$assigned_role = $role;
+				break;
+			}
+		}
 
-    // Update role if changed
-    $current_role = ! empty($user->roles) ? $user->roles[0] : 'subscriber';
+		// Update role if changed.
+		$current_role = ! empty( $user->roles ) ? $user->roles[0] : 'subscriber';
 
-    if ($current_role !== $assigned_role) {
-        $user->set_role($assigned_role);
-    }
-}, 10, 2);
+		if ( $current_role !== $assigned_role ) {
+			$user->set_role( $assigned_role );
+		}
+	},
+	10,
+	2
+);
 ```
 
 **See Also:** [Entra ID Role Mapping guide](entra-id-role-mapping.md) for a detailed Entra ID example.
@@ -67,48 +72,58 @@ Prevent users from certain email domains from logging in or creating accounts.
 /**
  * Block login from blacklisted domains
  */
-add_filter('openid-connect-generic-user-login-test', function($result, $user_claim) {
-    $blocked_domains = [
-        'competitor.example',
-        'spam.example',
-        'temporary-email.example',
-    ];
+add_filter(
+	'openid-connect-generic-user-login-test',
+	function ( $result, $user_claim ) {
+		$blocked_domains = array(
+			'competitor.example',
+			'spam.example',
+			'temporary-email.example',
+		);
 
-    if (isset($user_claim['email'])) {
-        $email_parts = explode('@', $user_claim['email']);
-        $domain = isset($email_parts[1]) ? strtolower($email_parts[1]) : '';
+		if ( isset( $user_claim['email'] ) ) {
+			$email_parts = explode( '@', $user_claim['email'] );
+			$domain      = isset( $email_parts[1] ) ? strtolower( $email_parts[1] ) : '';
 
-        if (in_array($domain, $blocked_domains)) {
-            error_log("Login blocked for domain: {$domain}");
-            return false;
-        }
-    }
+			if ( in_array( $domain, $blocked_domains, true ) ) {
+				error_log( "Login blocked for domain: {$domain}" );
+				return false;
+			}
+		}
 
-    return $result;
-}, 10, 2);
+		return $result;
+	},
+	10,
+	2
+);
 
 /**
  * Block account creation from blacklisted domains
  */
-add_filter('openid-connect-generic-user-creation-test', function($result, $user_claim) {
-    $blocked_domains = [
-        'competitor.example',
-        'spam.example',
-        'temporary-email.example',
-    ];
+add_filter(
+	'openid-connect-generic-user-creation-test',
+	function ( $result, $user_claim ) {
+		$blocked_domains = array(
+			'competitor.example',
+			'spam.example',
+			'temporary-email.example',
+		);
 
-    if (isset($user_claim['email'])) {
-        $email_parts = explode('@', $user_claim['email']);
-        $domain = isset($email_parts[1]) ? strtolower($email_parts[1]) : '';
+		if ( isset( $user_claim['email'] ) ) {
+			$email_parts = explode( '@', $user_claim['email'] );
+			$domain      = isset( $email_parts[1] ) ? strtolower( $email_parts[1] ) : '';
 
-        if (in_array($domain, $blocked_domains)) {
-            error_log("Account creation blocked for domain: {$domain}");
-            return false;
-        }
-    }
+			if ( in_array( $domain, $blocked_domains, true ) ) {
+				error_log( "Account creation blocked for domain: {$domain}" );
+				return false;
+			}
+		}
 
-    return $result;
-}, 10, 2);
+		return $result;
+	},
+	10,
+	2
+);
 ```
 
 ---
@@ -123,16 +138,19 @@ Allow only one active session per user at a time.
 /**
  * Destroy other sessions when user logs in
  */
-add_action('openid-connect-generic-user-logged-in', function($user) {
-    // Get all sessions for this user
-    $sessions = WP_Session_Tokens::get_instance($user->ID);
+add_action(
+	'openid-connect-generic-user-logged-in',
+	function ( $user ) {
+		// Get all sessions for this user.
+		$sessions = WP_Session_Tokens::get_instance( $user->ID );
 
-    // Destroy all existing sessions
-    $sessions->destroy_all();
+		// Destroy all existing sessions.
+		$sessions->destroy_all();
 
-    // Current session will be created after this hook
-    error_log("All previous sessions destroyed for user {$user->ID}");
-});
+		// Current session will be created after this hook.
+		error_log( "All previous sessions destroyed for user {$user->ID}" );
+	}
+);
 ```
 
 ---
@@ -144,25 +162,30 @@ add_action('openid-connect-generic-user-logged-in', function($user) {
 Different session lengths for different user roles.
 
 ```php
-add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $token_response, $id_token_claim, $user_claim, $subject_identity) {
-    // Role-based session duration
-    $role_sessions = [
-        'administrator' => true,   // 14 days
-        'editor'        => true,   // 14 days
-        'author'        => false,  // 2 days
-        'contributor'   => false,  // 2 days
-        'subscriber'    => false,  // 2 days
-    ];
+add_filter(
+	'openid-connect-generic-remember-me',
+	function ( $remember_me, $user, $token_response, $id_token_claim, $user_claim, $subject_identity ) {
+		// Role-based session duration.
+		$role_sessions = array(
+			'administrator' => true,   // 14 days
+			'editor'        => true,   // 14 days
+			'author'        => false,  // 2 days
+			'contributor'   => false,  // 2 days
+			'subscriber'    => false,  // 2 days
+		);
 
-    // Check user's role
-    foreach ($user->roles as $role) {
-        if (isset($role_sessions[$role])) {
-            return $role_sessions[$role];
-        }
-    }
+		// Check user's role.
+		foreach ( $user->roles as $role ) {
+			if ( isset( $role_sessions[ $role ] ) ) {
+				return $role_sessions[ $role ];
+			}
+		}
 
-    return false; // Default: 2 days
-}, 10, 6);
+		return false; // Default: 2 days
+	},
+	10,
+	6
+);
 ```
 
 ---
