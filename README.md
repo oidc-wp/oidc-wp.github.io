@@ -41,30 +41,49 @@ A blockquote preceded by a callout class. With `-title`, the first line is the t
 ```
 
 - `note` (purple): useful background.
-- `important` (blue): consequences to understand before changing something, such as security implications.
-- `warning` (red): actions that can break a site or weaken its security.
+- `important` (blue): consequences to understand that aren't about security, such as a setting with no effect.
+- `warning` (red): security implications (titled "Security Implications") and actions that can break a site.
 
 ### Settings Reference entries
 
-Copy this for a new setting in `configure/settings.md`. Keep the table rows in this order; use `None` when a setting has no constant and `—` when an example value doesn't apply. Put examples that need more than a value (a `define()` snippet, a hook) below the table.
+Each entry in `configure/settings.md` follows this layout. `scripts/docs-settings.php` in openidc-dev generates the table rows except Example Value, between the `setting-table` markers; keep the blank lines around the table, or it won't render. Use `None` when a setting has no constant and `—` when an example value doesn't apply.
+
+Sections after the table, in this order and only when needed: a Security Implications callout, other callouts, **Options**, **Common Scopes** or **Template Syntax** (only on the settings that have them), **When to Use**, **Notes**, **Related Settings**. Don't show `define()` examples: the page links to Environment Variables & Constants once.
 
 ```markdown
+<!-- setting: setting_key -->
 ### Setting Label
+
+One sentence on what the setting does.
+
+<!-- setting-table: setting_key -->
 
 | Setting Name | `setting_key` |
 |---|---|
-| Purpose | One sentence on what the setting does. |
 | Environment Variable | `OIDC_SETTING_KEY` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | `default` |
 | Example Value | `value` — what it does<br>`another` — what it does |
 {: .setting }
 
+<!-- /setting-table: setting_key -->
+
+{: .warning-title }
+> Security Implications
+>
+> - What can go wrong, and how to avoid it
+
+**When to Use:**
+
+- When to turn it on or change it
+
 **Notes:**
+
 - Since 3.x.0
-- Anything else worth knowing
 
 **Related Settings:** [Other Setting](#other-setting)
+
+<!-- /setting: setting_key -->
 
 ---
 ```

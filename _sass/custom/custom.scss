@@ -93,3 +93,122 @@ table.setting {
     white-space: nowrap;
   }
 }
+
+// The article keeps a readable width inside the wider content area.
+.main-content-wrap > .breadcrumb-nav,
+.main-content-wrap > .main-content {
+  max-width: 50rem;
+}
+
+// "On this page" (assets/js/page-toc.js): inline under the title on narrow screens.
+.page-toc {
+  margin: 1rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  background: #f6f5ff;
+  border: 1px solid #dbd7fb;
+  border-radius: 6px;
+
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  ul {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0.15rem 0;
+
+    &::before {
+      content: none !important;
+    }
+  }
+
+  .page-toc-h3 {
+    padding-left: 1rem;
+  }
+
+  a {
+    color: #2e2b33;
+    text-decoration: none;
+
+    &:hover {
+      color: #7a2cff;
+      text-decoration: underline;
+    }
+
+    &[aria-current] {
+      color: #583da5;
+      font-weight: 700;
+    }
+  }
+}
+
+// Wide screens: a column beside the article that stays put while scrolling.
+@media (min-width: 84rem) {
+  .has-page-toc .main-content-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 50rem) 14rem;
+    column-gap: 2rem;
+    align-items: start;
+
+    > .breadcrumb-nav,
+    > .main-content {
+      grid-column: 1;
+    }
+
+    > .page-toc {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: 1.5rem;
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+      margin: 0;
+      background: transparent;
+      border: 0;
+      border-left: 1px solid #dbd7fb;
+      border-radius: 0;
+
+      summary {
+        pointer-events: none;
+        list-style: none;
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+// Back-to-top button on narrow screens.
+.back-to-top-button {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #fff;
+  background: #7a2cff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(#1a1820, 0.25);
+
+  &.is-visible {
+    display: flex;
+  }
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    background: #583da5;
+  }
+}

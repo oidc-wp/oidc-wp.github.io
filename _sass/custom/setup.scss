@@ -5,3 +5,6 @@ $nav-width: 18rem;
 // system fonts as fallback while it loads.
 $body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
 $body-line-height: 1.6;
+
+// Room beside the article for the "On this page" panel; the article itself stays 50rem.
+$content-width: 66rem;

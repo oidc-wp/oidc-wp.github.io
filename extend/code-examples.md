@@ -12,20 +12,6 @@ Practical, copy-paste-ready code snippets for common OpenID Connect customizatio
 
 ---
 
-## Table of Contents
-
-### User Management
-- [Role Mapping from IDP Groups](#role-mapping-from-idp-groups)
-- [Block Users from Specific Domains](#block-users-from-specific-domains)
-
-### Security & Access Control
-- [Prevent Concurrent Sessions](#prevent-concurrent-sessions)
-
-### Integration & Customization
-- [Custom Session Duration by Role](#custom-session-duration-by-role)
-
----
-
 ## User Management
 
 ### Role Mapping from IDP Groups

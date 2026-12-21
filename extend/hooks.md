@@ -33,46 +33,6 @@ Learn more: [WordPress Plugin API](https://developer.wordpress.org/plugins/hooks
 
 ---
 
-## Table of Contents
-
-### User Management Hooks
-- [openid-connect-generic-user-login-test](#openid-connect-generic-user-login-test) - Control who can log in
-- [openid-connect-generic-user-creation-test](#openid-connect-generic-user-creation-test) - Control who can create accounts
-- [openid-connect-generic-user-create](#openid-connect-generic-user-create) - React to new user creation
-- [openid-connect-generic-user-update](#openid-connect-generic-user-update) - React to user login
-- [openid-connect-generic-update-user-using-current-claim](#openid-connect-generic-update-user-using-current-claim) - Update user on login
-- [openid-connect-generic-alter-user-data](#openid-connect-generic-alter-user-data) - Modify new user data
-- [openid-connect-generic-user-logged-in](#openid-connect-generic-user-logged-in) - Final login event
-
-### Security & Authentication Hooks
-- [openid-connect-generic-remember-me](#openid-connect-generic-remember-me) - Control session duration
-- [openid-connect-generic-state-not-found](#openid-connect-generic-state-not-found) - Handle missing state (potential attack)
-- [openid-connect-generic-state-expired](#openid-connect-generic-state-expired) - Handle expired state
-- [openid-connect-generic-new-state-value](#openid-connect-generic-new-state-value) - Modify OAuth state data
-- [openid-connect-generic-browser-cookie-name](#openid-connect-generic-browser-cookie-name) - Change the login cookie name
-
-### Token & Request Hooks
-- [openid-connect-modify-token-response-before-validation](#openid-connect-modify-token-response-before-validation) - Modify token response
-- [openid-connect-modify-id-token-claim-before-validation](#openid-connect-modify-id-token-claim-before-validation) - Modify ID token claims
-- [openid-connect-generic-alter-request](#openid-connect-generic-alter-request) - Modify IDP requests
-
-### Customization Hooks
-- [openid-connect-generic-login-button-text](#openid-connect-generic-login-button-text) - Customize button text
-- [openid-connect-generic-auth-url](#openid-connect-generic-auth-url) - Modify authentication URL
-- [openid-connect-generic-client-redirect-to](#openid-connect-generic-client-redirect-to) - Modify redirect URL
-- [openid-connect-generic-redirect-uri](#openid-connect-generic-redirect-uri) - Change the redirect URI sent to the IDP
-- [openid-connect-generic-redirect-user-back](#openid-connect-generic-redirect-user-back) - Handle post-login redirect
-- [openid-connect-generic-settings-fields](#openid-connect-generic-settings-fields) - Add custom settings
-
-### Utility Hooks
-- [openid-connect-generic-cron-daily](#openid-connect-generic-cron-daily) - Daily maintenance tasks
-
-### Deprecated Hooks
-- [openid-connect-generic-alter-user-claim](#openid-connect-generic-alter-user-claim) - Use alter-user-data instead
-- [openid-connect-generic-cookie-redirect-url](#openid-connect-generic-cookie-redirect-url) - Removed in 3.8.3
-
----
-
 ## User Management Hooks
 
 ### `openid-connect-generic-user-login-test`

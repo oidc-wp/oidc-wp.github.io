@@ -10,14 +10,7 @@ Complete reference for all OpenID Connect Generic plugin settings.
 
 **For WordPress Administrators:** This guide explains every configuration option available in the plugin settings page (Dashboard > Settings > OpenID Connect Client).
 
----
-
-## Table of Contents
-
-- [Client Settings](#client-settings)
-- [Authorization Settings](#authorization-settings)
-- [WordPress User Settings](#wordpress-user-settings)
-- [Log Settings](#log-settings)
+Any setting with an environment variable can be set in `wp-config.php` instead, with `define()`; see [Environment Variables & Constants](constants.md). A setting set that way can't be changed on the settings page.
 
 ---
 
@@ -28,11 +21,12 @@ Settings that configure how the plugin communicates with your Identity Provider.
 <!-- setting: login_type -->
 ### Login Type
 
+Controls how users access OpenID Connect authentication.
+
 <!-- setting-table: login_type -->
 
 | Setting Name | `login_type` |
 |---|---|
-| Purpose | Controls how users access OpenID Connect authentication. |
 | Environment Variable | `OIDC_LOGIN_TYPE` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | `button` |
@@ -41,24 +35,18 @@ Settings that configure how the plugin communicates with your Identity Provider.
 
 <!-- /setting-table: login_type -->
 
-**Constant example:**
-
-```php
-// Lock to auto-login via constant
-define( 'OIDC_LOGIN_TYPE', 'auto' );
-```
-
-**Options:**
-- `button` - Adds "Login with OpenID Connect" button to WordPress login form (default)
-- `auto` - Auto Login (SSO) - Automatically redirects all users to IDP
-- `shortcode` - Shortcode Only - No button on the login form; place the button where you want it with the `[openid_connect_generic_login_button]` [shortcode](../extend/shortcodes.md) (since 3.12.0)
-
-{: .important-title }
+{: .warning-title }
 > Security Implications
 >
 > - **Auto mode** removes traditional WordPress login access - ensure you have a backup admin account or see [Troubleshooting](../troubleshooting/index.md) for bypass instructions
 > - **Button mode** allows mixing OpenID Connect with traditional WordPress logins
 > - **Shortcode Only mode** keeps the WordPress login form without the OpenID Connect button; users log in with OpenID Connect only where you place the shortcode
+
+**Options:**
+
+- `button` - Adds "Login with OpenID Connect" button to WordPress login form (default)
+- `auto` - Auto Login (SSO) - Automatically redirects all users to IDP
+- `shortcode` - Shortcode Only - No button on the login form; place the button where you want it with the `[openid_connect_generic_login_button]` [shortcode](../extend/shortcodes.md) (since 3.12.0)
 
 <!-- /setting: login_type -->
 
@@ -67,11 +55,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: login_button_text -->
 ### Login Button Text
 
+Customize the text displayed on the OpenID Connect login button.
+
 <!-- setting-table: login_button_text -->
 
 | Setting Name | `login_button_text` |
 |---|---|
-| Purpose | Customize the text displayed on the OpenID Connect login button. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Empty (the button shows `Login with OpenID Connect`) |
@@ -81,6 +70,7 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- /setting-table: login_button_text -->
 
 **Notes:**
+
 - Applies to the button on the login form and to the login button shortcode (unless the shortcode sets `button_text`)
 - Leave empty to use default text
 - Can also be modified via the `openid-connect-generic-login-button-text` filter
@@ -92,11 +82,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: login_button_icon -->
 ### Login Button Icon
 
+Show an icon before the text on the OpenID Connect login button.
+
 <!-- setting-table: login_button_icon -->
 
 | Setting Name | `login_button_icon` |
 |---|---|
-| Purpose | Show an icon before the text on the OpenID Connect login button. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Empty (no icon) |
@@ -106,6 +97,7 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- /setting-table: login_button_icon -->
 
 **Notes:**
+
 - Use the URL of a PNG or SVG with a transparent background, such as an image from your Media Library
 - The icon is drawn in the button's text colour, so it matches the button in any theme
 - Applies to the button on the login form and to the login button shortcode
@@ -120,11 +112,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: client_id -->
 ### Client ID
 
+The identifier your WordPress site uses when communicating with the Identity Provider.
+
 <!-- setting-table: client_id -->
 
 | Setting Name | `client_id` |
 |---|---|
-| Purpose | The identifier your WordPress site uses when communicating with the Identity Provider. |
 | Environment Variable | `OIDC_CLIENT_ID` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (required) |
@@ -133,14 +126,18 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 
 <!-- /setting-table: client_id -->
 
-**Setup:**
-1. Register your WordPress site as an application in your IDP
-2. Copy the Client ID provided by your IDP
-3. Enter it here
+{: .warning-title }
+> Security Implications
+>
+> - This is not secret - it's safe to store in the database
+> - However, locking it via `OIDC_CLIENT_ID` constant prevents admin changes
 
-**Security Implications:**
-- This is not secret - it's safe to store in the database
-- However, locking it via `OIDC_CLIENT_ID` constant prevents admin changes
+**Notes:**
+
+- **Setup**:
+  1. Register your WordPress site as an application in your IDP
+  2. Copy the Client ID provided by your IDP
+  3. Enter it here
 
 <!-- /setting: client_id -->
 
@@ -149,11 +146,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: client_secret -->
 ### Client Secret Key
 
+The secret key that authenticates your WordPress site to the Identity Provider.
+
 <!-- setting-table: client_secret -->
 
 | Setting Name | `client_secret` |
 |---|---|
-| Purpose | The secret key that authenticates your WordPress site to the Identity Provider. |
 | Environment Variable | `OIDC_CLIENT_SECRET` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (required for most IDPs) |
@@ -162,16 +160,20 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 
 <!-- /setting-table: client_secret -->
 
-**Security Implications:**
-- **CRITICAL:** This is highly sensitive - treat like a password
-- **Recommendation:** Use `OIDC_CLIENT_SECRET` constant to keep it out of the database
-- Never commit to version control or expose in logs
-- Some IDPs (using PKCE flow) may not require a client secret
+{: .warning-title }
+> Security Implications
+>
+> - **CRITICAL:** This is highly sensitive - treat like a password
+> - **Recommendation:** Use `OIDC_CLIENT_SECRET` constant to keep it out of the database
+> - Never commit to version control or expose in logs
+> - Some IDPs (using PKCE flow) may not require a client secret
 
-**Setup:**
-1. When registering your WordPress site in your IDP, you'll receive a Client Secret
-2. Store it securely
-3. Configure via constant (recommended) or settings page
+**Notes:**
+
+- **Setup**:
+  1. When registering your WordPress site in your IDP, you'll receive a Client Secret
+  2. Store it securely
+  3. Configure via constant (recommended) or settings page
 
 <!-- /setting: client_secret -->
 
@@ -180,11 +182,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: scope -->
 ### OpenID Scope
 
+Defines what information your application requests from the Identity Provider.
+
 <!-- setting-table: scope -->
 
 | Setting Name | `scope` |
 |---|---|
-| Purpose | Defines what information your application requests from the Identity Provider. |
 | Environment Variable | `OIDC_CLIENT_SCOPE` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Empty (enter the scopes your IDP needs, including `openid`) |
@@ -194,12 +197,14 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- /setting-table: scope -->
 
 **Common Scopes:**
+
 - `openid` - Required for OpenID Connect (must be included)
 - `email` - User's email address
 - `profile` - User's profile information (name, username, etc.)
 - `offline_access` - Enables refresh tokens (required if using Token Refresh)
 
 **Notes:**
+
 - Scopes are space-separated
 - The `openid` scope is always required
 - Additional scopes depend on your IDP's configuration
@@ -213,11 +218,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: endpoint_login -->
 ### Login Endpoint URL
 
+The IDP URL where users are sent to authenticate.
+
 <!-- setting-table: endpoint_login -->
 
 | Setting Name | `endpoint_login` |
 |---|---|
-| Purpose | The IDP URL where users are sent to authenticate. |
 | Environment Variable | `OIDC_ENDPOINT_LOGIN_URL` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (required) |
@@ -226,9 +232,11 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 
 <!-- /setting-table: endpoint_login -->
 
-**Setup:**
-- Found in your IDP's OpenID Connect configuration (often at `/.well-known/openid-configuration`)
-- Also called "authorization endpoint"
+**Notes:**
+
+- **Setup**:
+  - Found in your IDP's OpenID Connect configuration (often at `/.well-known/openid-configuration`)
+  - Also called "authorization endpoint"
 
 <!-- /setting: endpoint_login -->
 
@@ -237,11 +245,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: endpoint_userinfo -->
 ### Userinfo Endpoint URL
 
+The IDP endpoint that provides user profile information.
+
 <!-- setting-table: endpoint_userinfo -->
 
 | Setting Name | `endpoint_userinfo` |
 |---|---|
-| Purpose | The IDP endpoint that provides user profile information. |
 | Environment Variable | `OIDC_ENDPOINT_USERINFO_URL` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (required) |
@@ -251,6 +260,7 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- /setting-table: endpoint_userinfo -->
 
 **Notes:**
+
 - Used after authentication to fetch user details
 - Returns claims like email, name, username, etc.
 - Found in IDP's `.well-known/openid-configuration`
@@ -262,11 +272,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: endpoint_token -->
 ### Token Validation Endpoint URL
 
+The IDP endpoint used to exchange authorization codes for tokens.
+
 <!-- setting-table: endpoint_token -->
 
 | Setting Name | `endpoint_token` |
 |---|---|
-| Purpose | The IDP endpoint used to exchange authorization codes for tokens. |
 | Environment Variable | `OIDC_ENDPOINT_TOKEN_URL` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (required) |
@@ -276,6 +287,7 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- /setting-table: endpoint_token -->
 
 **Notes:**
+
 - Critical endpoint for OAuth 2.0 flow
 - Also used for refresh token operations
 - Found in IDP's `.well-known/openid-configuration`
@@ -287,11 +299,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: endpoint_end_session -->
 ### End Session Endpoint URL
 
+The IDP logout endpoint (optional).
+
 <!-- setting-table: endpoint_end_session -->
 
 | Setting Name | `endpoint_end_session` |
 |---|---|
-| Purpose | The IDP logout endpoint (optional). |
 | Environment Variable | `OIDC_ENDPOINT_LOGOUT_URL` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (optional) |
@@ -301,6 +314,7 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- /setting-table: endpoint_end_session -->
 
 **Notes:**
+
 - When configured, users are redirected to IDP logout when logging out of WordPress
 - Enables "single sign-out" - logging out of WordPress also logs out of IDP
 - Some IDPs don't provide this endpoint
@@ -312,11 +326,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: endpoint_jwks -->
 ### JWKS URI
 
+The IDP endpoint providing public keys for JWT signature verification.
+
 <!-- setting-table: endpoint_jwks -->
 
 | Setting Name | `endpoint_jwks` |
 |---|---|
-| Purpose | The IDP endpoint providing public keys for JWT signature verification. |
 | Environment Variable | `OIDC_ENDPOINT_JWKS_URL` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (optional but recommended) |
@@ -325,21 +340,24 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 
 <!-- /setting-table: endpoint_jwks -->
 
-**Security Implications:**
-- **Highly recommended** for production environments
-- Validates that ID tokens were actually issued by your IDP
-- Protects against token forgery attacks
-- Without JWKS, tokens are validated using only issuer and audience checks
+{: .warning-title }
+> Security Implications
+>
+> - **Highly recommended** for production environments
+> - Validates that ID tokens were actually issued by your IDP
+> - Protects against token forgery attacks
+> - Without JWKS, tokens are validated using only issuer and audience checks
 
-**Performance:**
-- Keys are cached (see [JWKS Cache TTL](#jwks-cache-ttl-seconds))
-- Usually found at `/.well-known/jwks.json`
+**Notes:**
 
-**Reliability (since 3.12.1):**
-- If fetching the keys fails, the plugin keeps using the last keys it fetched successfully, and logs the status, headers and start of the response
-- When a token is signed with a key that isn't cached, the plugin fetches the keys again (at most every 5 minutes), so key rotation at the IDP doesn't break logins
-- After a failed fetch, the next one waits: 5 minutes, doubling up to an hour (1 minute while no keys are stored yet). Saving the plugin settings retries at once
-- Keys the plugin can't use (such as EC P-521 or encryption keys) are skipped; tokens signed with RSA keys shorter than 2048 bits are rejected
+- **Performance**:
+  - Keys are cached (see [JWKS Cache TTL](#jwks-cache-ttl-seconds))
+  - Usually found at `/.well-known/jwks.json`
+- **Reliability (since 3.12.1)**:
+  - If fetching the keys fails, the plugin keeps using the last keys it fetched successfully, and logs the status, headers and start of the response
+  - When a token is signed with a key that isn't cached, the plugin fetches the keys again (at most every 5 minutes), so key rotation at the IDP doesn't break logins
+  - After a failed fetch, the next one waits: 5 minutes, doubling up to an hour (1 minute while no keys are stored yet). Saving the plugin settings retries at once
+  - Keys the plugin can't use (such as EC P-521 or encryption keys) are skipped; tokens signed with RSA keys shorter than 2048 bits are rejected
 
 <!-- /setting: endpoint_jwks -->
 
@@ -348,11 +366,12 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 <!-- setting: issuer -->
 ### Issuer
 
+The expected issuer (`iss`) claim value in JWT tokens.
+
 <!-- setting-table: issuer -->
 
 | Setting Name | `issuer` |
 |---|---|
-| Purpose | The expected issuer (`iss`) claim value in JWT tokens. |
 | Environment Variable | `OIDC_ISSUER` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Empty (derived from the Login Endpoint URL) |
@@ -361,24 +380,24 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 
 <!-- /setting-table: issuer -->
 
-**When to Configure:**
-- **Usually not needed** - the plugin automatically derives the issuer from your Login Endpoint URL
-- **Only configure if** your IDP uses a different issuer value than the base URL of the login endpoint
-- Check your IDP's `.well-known/openid-configuration` for the actual issuer value
-- **Microsoft Entra ID multitenant apps:** set `https://login.microsoftonline.com/{tenantid}/v2.0`, the value Entra's multitenant discovery document publishes. `{tenantid}` is replaced with the tenant ID (`tid` claim) of each token, so users from any tenant pass issuer validation (since 3.12.0)
+{: .warning-title }
+> Security Implications
+>
+> - Critical for JWT validation
+> - Ensures tokens come from the expected identity provider
+> - Mismatch causes authentication to fail
 
-**Security Implications:**
-- Critical for JWT validation
-- Ensures tokens come from the expected identity provider
-- Mismatch causes authentication to fail
+**When to Use:**
 
-**Example Scenario:**
-```
-Login Endpoint: https://auth.example.com/oauth/authorize
-Issuer in JWT:  https://issuer.example.com
+- **Set it when**:
+  - **Usually not needed** - the plugin automatically derives the issuer from your Login Endpoint URL
+  - **Only configure if** your IDP uses a different issuer value than the base URL of the login endpoint
+  - Check your IDP's `.well-known/openid-configuration` for the actual issuer value
+  - **Microsoft Entra ID multitenant apps:** set `https://login.microsoftonline.com/{tenantid}/v2.0`, the value Entra's multitenant discovery document publishes. `{tenantid}` is replaced with the tenant ID (`tid` claim) of each token, so users from any tenant pass issuer validation (since 3.12.0)
 
-In this case, you must set Issuer to: https://issuer.example.com
-```
+**Notes:**
+
+- **Example Scenario**: if your Login Endpoint URL is `https://auth.example.com/oauth/authorize` but your IDP's tokens carry the issuer `https://issuer.example.com`, set Issuer to `https://issuer.example.com`.
 
 <!-- /setting: issuer -->
 
@@ -387,11 +406,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: jwks_cache_ttl -->
 ### JWKS Cache TTL (seconds)
 
+How long (in seconds) to cache JWKS keys before refreshing, when the IDP's JWKS response has no `Cache-Control: max-age`. Since 3.12.1, a `max-age` from the IDP takes priority, kept between 5 minutes and a day. `0` or less means the keys never expire.
+
 <!-- setting-table: jwks_cache_ttl -->
 
 | Setting Name | `jwks_cache_ttl` |
 |---|---|
-| Purpose | How long (in seconds) to cache JWKS keys before refreshing, when the IDP's JWKS response has no `Cache-Control: max-age`. Since 3.12.1, a `max-age` from the IDP takes priority, kept between 5 minutes and a day. `0` or less means the keys never expire. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | `3600` (1 hour) |
@@ -400,13 +420,14 @@ In this case, you must set Issuer to: https://issuer.example.com
 
 <!-- /setting-table: jwks_cache_ttl -->
 
-**Performance Implications:**
-- **Longer cache** = fewer requests to IDP
-- Key rotation doesn't depend on a short cache: a token signed with a new key makes the plugin fetch the keys again (since 3.12.1)
+**Notes:**
 
-**Recommendations:**
-- **Most sites:** Keep the default (1 hour)
-- If your IDP sends `Cache-Control: max-age` (Google does), the setting doesn't apply
+- **Performance Implications**:
+  - **Longer cache** = fewer requests to IDP
+  - Key rotation doesn't depend on a short cache: a token signed with a new key makes the plugin fetch the keys again (since 3.12.1)
+- **Recommendations**:
+  - **Most sites:** Keep the default (1 hour)
+  - If your IDP sends `Cache-Control: max-age` (Google does), the setting doesn't apply
 
 <!-- /setting: jwks_cache_ttl -->
 
@@ -415,11 +436,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: acr_values -->
 ### ACR Values
 
+Request a specific Authentication Context Class Reference from the IDP.
+
 <!-- setting-table: acr_values -->
 
 | Setting Name | `acr_values` |
 |---|---|
-| Purpose | Request a specific Authentication Context Class Reference from the IDP. |
 | Environment Variable | `OIDC_ACR_VALUES` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (optional) |
@@ -429,11 +451,13 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- /setting-table: acr_values -->
 
 **When to Use:**
+
 - Your IDP supports multiple authentication methods (password, MFA, biometric)
 - You want to require a specific authentication strength
 - Your IDP documentation specifies ACR values
 
 **Notes:**
+
 - This is an advanced feature - most sites don't need it
 - ACR values are IDP-specific
 - Consult your IDP's documentation for supported values
@@ -445,11 +469,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: identity_key -->
 ### Identity Key
 
+Specifies which claim in the user token identifies the user.
+
 <!-- setting-table: identity_key -->
 
 | Setting Name | `identity_key` |
 |---|---|
-| Purpose | Specifies which claim in the user token identifies the user. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | `preferred_username` |
@@ -459,15 +484,18 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- /setting-table: identity_key -->
 
 **Options:**
+
 - `preferred_username` - Username from IDP (default)
 - `email` - User's email address
 - `sub` - Subject identifier (guaranteed unique, recommended if having issues)
 - Any custom claim from your IDP
 
-**When to Change:**
-- **Default causes issues:** Try `sub` (most reliable)
-- **Email-based identity:** Use `email`
-- **Custom IDP claim:** Use your custom claim name
+**When to Use:**
+
+- **Change it when**:
+  - **Default causes issues:** Try `sub` (most reliable)
+  - **Email-based identity:** Use `email`
+  - **Custom IDP claim:** Use your custom claim name
 
 <!-- /setting: identity_key -->
 
@@ -476,11 +504,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: nickname_key -->
 ### Nickname Key
 
+Specifies which claim provides the user's WordPress nickname.
+
 <!-- setting-table: nickname_key -->
 
 | Setting Name | `nickname_key` |
 |---|---|
-| Purpose | Specifies which claim provides the user's WordPress nickname. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | `preferred_username` |
@@ -490,6 +519,7 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- /setting-table: nickname_key -->
 
 **Notes:**
+
 - Sets the `nickname` field in WordPress user profile
 - Different IDPs provide different claims
 - Falls back to other available data if claim not found
@@ -501,11 +531,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: email_format -->
 ### Email Formatting
 
+Template for building the user's email address from IDP claims.
+
 <!-- setting-table: email_format -->
 
 | Setting Name | `email_format` |
 |---|---|
-| Purpose | Template for building the user's email address from IDP claims. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | `{email}` |
@@ -514,16 +545,25 @@ In this case, you must set Issuer to: https://issuer.example.com
 
 <!-- /setting-table: email_format -->
 
+{: .warning-title }
+> Security Implications
+>
+> - An address built from other claims (such as `{preferred_username}@example.com`) only counts as verified when it equals the IDP's `email` claim, so linking an existing account by it requires [Link Users Without Verified Email](#link-users-without-verified-email).
+> - Build addresses only in a domain you control, so a constructed address can't match someone else's account.
+
+**Template Syntax:**
+
+- Use `{claim_name}` to insert any claim value
+- Literal text outside braces is preserved
+
 **When to Use:**
+
 - Your IDP doesn't provide an email claim
 - You want to use internal email addresses instead of real emails
 - You need to transform email format
 
-**Template Syntax:**
-- Use `{claim_name}` to insert any claim value
-- Literal text outside braces is preserved
-
 **Notes:**
+
 - The IDP's `email_verified` claim describes the `email` claim. Since 3.11.7, if this template produces a different address, [Link Existing Users](#link-existing-users) treats it as unverified and only links when [Link Users Without Verified Email](#link-users-without-verified-email) is checked
 
 <!-- /setting: email_format -->
@@ -533,11 +573,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: displayname_format -->
 ### Display Name Formatting
 
+Template for building the user's WordPress display name from IDP claims.
+
 <!-- setting-table: displayname_format -->
 
 | Setting Name | `displayname_format` |
 |---|---|
-| Purpose | Template for building the user's WordPress display name from IDP claims. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | None (uses WordPress defaults) |
@@ -547,6 +588,7 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- /setting-table: displayname_format -->
 
 **Template Syntax:**
+
 - Use `{claim_name}` to insert any claim value
 - Combine multiple claims with literal text
 - Leave empty to let WordPress determine display name
@@ -558,11 +600,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: identify_with_username -->
 ### Identify with User Name
 
+Use username instead of email to match existing WordPress users.
+
 <!-- setting-table: identify_with_username -->
 
 | Setting Name | `identify_with_username` |
 |---|---|
-| Purpose | Use username instead of email to match existing WordPress users. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Unchecked (use email for identification) |
@@ -571,12 +614,20 @@ In this case, you must set Issuer to: https://issuer.example.com
 
 <!-- /setting-table: identify_with_username -->
 
-**When to Enable:**
+{: .warning-title }
+> Security Implications
+>
+> - With [Link Existing Users](#link-existing-users), an existing account is matched by its username instead of its email address.
+> - The IDP can't vouch for a username the way it vouches for an email address, so linking by username also requires [Link Users Without Verified Email](#link-users-without-verified-email). Use it only when the IDP's username claim is unique and users can't change it.
+
+**When to Use:**
+
 - Your WordPress site has users without email addresses
 - Multiple users share the same email
 - You want username-based identity instead of email-based
 
 **Notes:**
+
 - Affects how the plugin links IDP accounts to WordPress accounts
 - Most sites should leave this unchecked
 - Since 3.11.4, [Link Existing Users](#link-existing-users) only links by user name when [Link Users Without Verified Email](#link-users-without-verified-email) is also checked
@@ -589,11 +640,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: state_time_limit -->
 ### State Time Limit
 
+How long (in seconds) the OAuth state parameter remains valid.
+
 <!-- setting-table: state_time_limit -->
 
 | Setting Name | `state_time_limit` |
 |---|---|
-| Purpose | How long (in seconds) the OAuth state parameter remains valid. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | `180` (3 minutes) |
@@ -602,18 +654,20 @@ In this case, you must set Issuer to: https://issuer.example.com
 
 <!-- /setting-table: state_time_limit -->
 
-**Security Implications:**
-- State parameter prevents CSRF attacks during OAuth flow
-- Shorter time = more secure but may timeout slow users
-- Longer time = more convenient but slightly less secure
-
-**Recommendations:**
-- **Most sites:** Keep default (180 seconds)
-- **Slow authentication flows:** Increase to 300-600 seconds
-- **High-security sites:** Keep at 180 or lower
+{: .warning-title }
+> Security Implications
+>
+> - State parameter prevents CSRF attacks during OAuth flow
+> - Shorter time = more secure but may timeout slow users
+> - Longer time = more convenient but slightly less secure
 
 **Notes:**
+
 - Since 3.11.4, the state is tied to the browser that started the login (with the `wordpress_openid_connect_generic_browser` cookie; `wp-openid_connect_generic_browser` in 3.11.5, `openid-connect-generic-browser` in 3.11.4) and can only be used once
+- **Recommendations**:
+  - **Most sites:** Keep default (180 seconds)
+  - **Slow authentication flows:** Increase to 300-600 seconds
+  - **High-security sites:** Keep at 180 or lower
 
 <!-- /setting: state_time_limit -->
 
@@ -622,33 +676,33 @@ In this case, you must set Issuer to: https://issuer.example.com
 <!-- setting: enable_pkce -->
 ### Use PKCE
 
+Send a PKCE (S256) code challenge with each login and the matching code verifier when exchanging the authorization code for tokens.
+
 <!-- setting-table: enable_pkce -->
 
 | Setting Name | `enable_pkce` |
 |---|---|
-| Purpose | Send a PKCE (S256) code challenge with each login and the matching code verifier when exchanging the authorization code for tokens. |
 | Environment Variable | `OIDC_ENABLE_PKCE` |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Checked for new installs. Unchecked for sites that updated from 3.11.3 or earlier. |
-| Example Value | `true` |
+| Example Value | — |
 {: .setting }
 
 <!-- /setting-table: enable_pkce -->
 
-**Constant example:**
+{: .warning-title }
+> Security Implications
+>
+> - PKCE stops a stolen authorization code from being exchanged for tokens by anyone except the browser session that started the login
+> - Recommended by current OAuth 2.0 security guidance, even for clients with a Client Secret
 
-```php
-define( 'OIDC_ENABLE_PKCE', true );
-```
+**When to Use:**
 
-**Security Implications:**
-- PKCE stops a stolen authorization code from being exchanged for tokens by anyone except the browser session that started the login
-- Recommended by current OAuth 2.0 security guidance, even for clients with a Client Secret
-
-**When to Disable:**
-- Only if your IDP rejects the login when PKCE parameters are sent. Most IDPs support it.
+- **Disable it when**:
+  - Your IDP rejects the login when PKCE parameters are sent. Most IDPs support it.
 
 **Notes:**
+
 - Added in 3.11.4
 - After turning it on, log in once in a private window to confirm your IDP accepts it
 
@@ -661,11 +715,12 @@ define( 'OIDC_ENABLE_PKCE', true );
 <!-- setting: token_refresh_enable -->
 ### Token Refresh Enable
 
+Refresh the access token with the refresh token when it expires, so the IDP can end a user's WordPress session.
+
 <!-- setting-table: token_refresh_enable -->
 
 | Setting Name | `token_refresh_enable` |
 |---|---|
-| Purpose | Refresh the access token with the refresh token when it expires, so the IDP can end a user's WordPress session. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Checked (enabled) |
@@ -674,19 +729,21 @@ define( 'OIDC_ENABLE_PKCE', true );
 
 <!-- /setting-table: token_refresh_enable -->
 
-**How it works:**
-- When a logged-in user's access token has expired, the next page load requests new tokens with the refresh token
-- If the IDP rejects the refresh (for example, the user was disabled or their IDP session ended), the user is logged out of WordPress
-- If the IDP issued no refresh token, nothing happens and the WordPress session continues
+**When to Use:**
 
-**When to Disable:**
-- Your IDP issues refresh tokens but rejects refresh requests, which logs users out when their access token expires
-- You want WordPress sessions to last regardless of the IDP session
+- **Disable it when**:
+  - Your IDP issues refresh tokens but rejects refresh requests, which logs users out when their access token expires
+  - You want WordPress sessions to last regardless of the IDP session
 
 **Notes:**
+
 - Some IDPs only issue refresh tokens when `offline_access` is in the OpenID Scope setting
 - Refresh didn't run in 3.10.4 through 3.11.7, so sites updating to 3.12.0 see this behavior for the first time
 - WordPress sessions are separate from IDP token expiration
+- **How it works**:
+  - When a logged-in user's access token has expired, the next page load requests new tokens with the refresh token
+  - If the IDP rejects the refresh (for example, the user was disabled or their IDP session ended), the user is logged out of WordPress
+  - If the IDP issued no refresh token, nothing happens and the WordPress session continues
 
 <!-- /setting: token_refresh_enable -->
 
@@ -695,11 +752,12 @@ define( 'OIDC_ENABLE_PKCE', true );
 <!-- setting: http_request_timeout -->
 ### HTTP Request Timeout
 
+Timeout (in seconds) for HTTP requests to the IDP.
+
 <!-- setting-table: http_request_timeout -->
 
 | Setting Name | `http_request_timeout` |
 |---|---|
-| Purpose | Timeout (in seconds) for HTTP requests to the IDP. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | `5` seconds |
@@ -708,19 +766,22 @@ define( 'OIDC_ENABLE_PKCE', true );
 
 <!-- /setting-table: http_request_timeout -->
 
-**When to Increase:**
-- Your IDP is slow to respond
-- You're experiencing timeout errors
-- Network latency is high
+**When to Use:**
 
-**Performance Implications:**
-- Longer timeout = more time for slow IDPs but longer wait if IDP is down
-- Shorter timeout = faster failure detection but may timeout valid requests
+- **Increase it when**:
+  - Your IDP is slow to respond
+  - You're experiencing timeout errors
+  - Network latency is high
 
-**Recommendations:**
-- **Most sites:** Keep default (5 seconds)
-- **Slow IDPs:** Increase to 10-30 seconds
-- **High-performance sites:** Consider reducing to 3 seconds
+**Notes:**
+
+- **Performance Implications**:
+  - Longer timeout = more time for slow IDPs but longer wait if IDP is down
+  - Shorter timeout = faster failure detection but may timeout valid requests
+- **Recommendations**:
+  - **Most sites:** Keep default (5 seconds)
+  - **Slow IDPs:** Increase to 10-30 seconds
+  - **High-performance sites:** Consider reducing to 3 seconds
 
 <!-- /setting: http_request_timeout -->
 
@@ -729,11 +790,12 @@ define( 'OIDC_ENABLE_PKCE', true );
 <!-- setting: no_sslverify -->
 ### Disable SSL Verify
 
+Disable SSL certificate verification for requests to IDP.
+
 <!-- setting-table: no_sslverify -->
 
 | Setting Name | `no_sslverify` |
 |---|---|
-| Purpose | Disable SSL certificate verification for requests to IDP. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Unchecked (SSL verification enabled) |
@@ -743,20 +805,23 @@ define( 'OIDC_ENABLE_PKCE', true );
 <!-- /setting-table: no_sslverify -->
 
 {: .warning-title }
-> Security Warning
+> Security Implications
 >
 > - **ONLY works in development environments** (`WP_DEBUG=true` and `WP_ENVIRONMENT_TYPE=local`)
 > - **Automatically disabled in production** for security
 > - Disabling SSL verification exposes you to man-in-the-middle attacks
 
 **When to Use:**
+
 - Local development with self-signed certificates
 - Testing with development IDP that doesn't have valid SSL
 
-**Production Alternative:**
-- **DO NOT use this in production**
-- Fix your SSL certificates instead
-- Add your CA certificate to your server's trusted store
+**Notes:**
+
+- **Production Alternative**:
+  - **DO NOT use this in production**
+  - Fix your SSL certificates instead
+  - Add your CA certificate to your server's trusted store
 
 <!-- /setting: no_sslverify -->
 
@@ -765,11 +830,12 @@ define( 'OIDC_ENABLE_PKCE', true );
 <!-- setting: allow_internal_idp -->
 ### Allow Internal IDP
 
+Allow HTTP requests to internal/private network endpoints.
+
 <!-- setting-table: allow_internal_idp -->
 
 | Setting Name | `allow_internal_idp` |
 |---|---|
-| Purpose | Allow HTTP requests to internal/private network endpoints. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Client Settings |
 | Default Value | Unchecked (disabled) |
@@ -778,24 +844,27 @@ define( 'OIDC_ENABLE_PKCE', true );
 
 <!-- /setting-table: allow_internal_idp -->
 
-**⚠️ Security Warning:**
-- Disabling SSRF protection can expose your server to security risks
-- Only enable for legitimate use cases
+{: .warning-title }
+> Security Implications
+>
+> - Disabling SSRF protection can expose your server to security risks
+> - Only enable for legitimate use cases
+> - SSRF (Server-Side Request Forgery) protection prevents attackers from scanning your internal network
+> - Only enable if you trust your IDP configuration inputs
+> - Consider firewall rules as additional protection
 
-**When to Enable:**
+**When to Use:**
+
 - Local development with IDP on localhost
 - Corporate internal identity providers (10.x.x.x, 192.168.x.x, 172.16-31.x.x)
 - IDP is on internal network, not public internet
 
-**Blocked by Default:**
-- `localhost`, `127.0.0.1`
-- **Private IP ranges**: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`
-- **Link-local addresses**: `169.254.0.0/16`
+**Notes:**
 
-**Security Implications:**
-- SSRF (Server-Side Request Forgery) protection prevents attackers from scanning your internal network
-- Only enable if you trust your IDP configuration inputs
-- Consider firewall rules as additional protection
+- **Blocked by Default**:
+  - `localhost`, `127.0.0.1`
+  - **Private IP ranges**: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`
+  - **Link-local addresses**: `169.254.0.0/16`
 
 <!-- /setting: allow_internal_idp -->
 
@@ -808,11 +877,12 @@ Settings that control access and redirects.
 <!-- setting: enforce_privacy -->
 ### Enforce Privacy
 
+Require users to be logged in to access any part of the site.
+
 <!-- setting-table: enforce_privacy -->
 
 | Setting Name | `enforce_privacy` |
 |---|---|
-| Purpose | Require users to be logged in to access any part of the site. |
 | Environment Variable | `OIDC_ENFORCE_PRIVACY` |
 | Location | Settings > OpenID Connect Client > Authorization Settings |
 | Default Value | Unchecked (public access allowed) |
@@ -821,14 +891,23 @@ Settings that control access and redirects.
 
 <!-- /setting-table: enforce_privacy -->
 
-**When to Enable:**
+{: .warning-title }
+> Security Implications
+>
+> - Privacy mode is not a security feature: it sends visitors who aren't logged in to the login page instead of showing pages and feeds.
+> - Don't rely on it to protect sensitive content. Uploaded files, for example, are served by the web server without WordPress, so their URLs stay public.
+
+**When to Use:**
+
 - Your site should only be accessible to authenticated users
 - You're building an intranet or private application
 - All content is private
 
-**Exceptions:**
-- The login page is always accessible
-- May conflict with some plugins that need public access
+**Notes:**
+
+- **Exceptions**:
+  - The login page is always accessible
+  - May conflict with some plugins that need public access
 
 <!-- /setting: enforce_privacy -->
 
@@ -837,11 +916,12 @@ Settings that control access and redirects.
 <!-- setting: alternate_redirect_uri -->
 ### Alternate Redirect URI
 
+Use an alternate redirect URI method instead of admin-ajax.
+
 <!-- setting-table: alternate_redirect_uri -->
 
 | Setting Name | `alternate_redirect_uri` |
 |---|---|
-| Purpose | Use an alternate redirect URI method instead of admin-ajax. |
 | Environment Variable | None |
 | Location | Settings > OpenID Connect Client > Authorization Settings |
 | Default Value | Unchecked (use admin-ajax method) |
@@ -850,20 +930,22 @@ Settings that control access and redirects.
 
 <!-- /setting-table: alternate_redirect_uri -->
 
-**When to Enable:**
+**When to Use:**
+
 - Experiencing issues with the default admin-ajax redirect
 - Your server configuration blocks admin-ajax
 - Your IDP has strict redirect URI requirements
 
-**Important:**
-- **Must flush rewrite rules after changing** - visit Settings > Permalinks and click Save
-- Changes the callback URL you register with your IDP to `https://your-site.example/openid-connect-authorize`, based on your site address
-- Check your site's redirect URI at Settings > OpenID Connect Client (shown at top)
+**Notes:**
 
-**WordPress in a subdirectory (such as Bedrock):**
-- Before 3.12.0 the callback URL was based on the WordPress address (for example `/wp/openid-connect-authorize`), which returned a 404
-- After updating, an admin notice shows the old and new redirect URIs. Allow the new one at your IDP, then dismiss the notice
-- If your server already routes the old URI to the plugin, you can keep sending it with the `openid-connect-generic-redirect-uri` [filter](../extend/hooks.md#openid-connect-generic-redirect-uri)
+- **Important**:
+  - **Must flush rewrite rules after changing** - visit Settings > Permalinks and click Save
+  - Changes the callback URL you register with your IDP to `https://your-site.example/openid-connect-authorize`, based on your site address
+  - Check your site's redirect URI at Settings > OpenID Connect Client (shown at top)
+- **WordPress in a subdirectory (such as Bedrock)**:
+  - Before 3.12.0 the callback URL was based on the WordPress address (for example `/wp/openid-connect-authorize`), which returned a 404
+  - After updating, an admin notice shows the old and new redirect URIs. Allow the new one at your IDP, then dismiss the notice
+  - If your server already routes the old URI to the plugin, you can keep sending it with the `openid-connect-generic-redirect-uri` [filter](../extend/hooks.md#openid-connect-generic-redirect-uri)
 
 <!-- /setting: alternate_redirect_uri -->
 
@@ -876,11 +958,12 @@ Settings that control user account creation and behavior.
 <!-- setting: link_existing_users -->
 ### Link Existing Users
 
+Link IDP accounts to existing WordPress users with matching identity.
+
 <!-- setting-table: link_existing_users -->
 
 | Setting Name | `link_existing_users` |
 |---|---|
-| Purpose | Link IDP accounts to existing WordPress users with matching identity. |
 | Environment Variable | `OIDC_LINK_EXISTING_USERS` |
 | Location | Settings > OpenID Connect Client > WordPress User Settings |
 | Default Value | Unchecked (don't link) |
@@ -889,21 +972,26 @@ Settings that control user account creation and behavior.
 
 <!-- /setting-table: link_existing_users -->
 
-**When to Enable:**
+{: .warning-title }
+> Security Implications
+>
+> - Matching by email is only safe when the IDP verifies email addresses. The plugin checks the `email_verified` claim for this.
+
+**When to Use:**
+
 - You have existing WordPress users
 - You want to link them to IDP accounts automatically
 - User identity (email or username) matches between WordPress and IDP
 
-**Behavior:**
-- **If unchecked**: Returns error if user exists but isn't linked
-- **If checked**: Links and logs in the matching user when the IDP sends `email_verified: true`
-- Never links when the IDP sends `email_verified: false`
-- Since 3.11.7, only links when the email address or user name from the IDP is the same as the one on the WordPress account, apart from letter case. Otherwise the login fails with `link-user-mismatch`
-- Links when the IDP doesn't send `email_verified`, or when matching by user name, only if [Link Users Without Verified Email](#link-users-without-verified-email) is checked
-- An account already linked to a different IDP identity is never re-linked (since 3.11.6). The login fails with `link-identity-mismatch`. For all of these errors, see [Troubleshooting](../troubleshooting/authentication.md#your-login-could-not-be-linked-to-an-existing-account)
+**Notes:**
 
-**Security Consideration:**
-- Matching by email is only safe when the IDP verifies email addresses. The plugin checks the `email_verified` claim for this.
+- **Behavior**:
+  - **If unchecked**: Returns error if user exists but isn't linked
+  - **If checked**: Links and logs in the matching user when the IDP sends `email_verified: true`
+  - Never links when the IDP sends `email_verified: false`
+  - Since 3.11.7, only links when the email address or user name from the IDP is the same as the one on the WordPress account, apart from letter case. Otherwise the login fails with `link-user-mismatch`
+  - Links when the IDP doesn't send `email_verified`, or when matching by user name, only if [Link Users Without Verified Email](#link-users-without-verified-email) is checked
+  - An account already linked to a different IDP identity is never re-linked (since 3.11.6). The login fails with `link-identity-mismatch`. For all of these errors, see [Troubleshooting](../troubleshooting/authentication.md#your-login-could-not-be-linked-to-an-existing-account)
 
 **Related Settings:** [Link Users Without Verified Email](#link-users-without-verified-email), [Identify with User Name](#identify-with-user-name)
 
@@ -914,46 +1002,43 @@ Settings that control user account creation and behavior.
 <!-- setting: link_unverified_users -->
 ### Link Users Without Verified Email
 
+Let [Link Existing Users](#link-existing-users) link an account when the IDP doesn't send the `email_verified` claim, or when [Identify with User Name](#identify-with-user-name) is checked.
+
 <!-- setting-table: link_unverified_users -->
 
 | Setting Name | `link_unverified_users` |
 |---|---|
-| Purpose | Let [Link Existing Users](#link-existing-users) link an account when the IDP doesn't send the `email_verified` claim, or when [Identify with User Name](#identify-with-user-name) is checked. |
 | Environment Variable | `OIDC_LINK_UNVERIFIED_USERS` |
 | Location | Settings > OpenID Connect Client > WordPress User Settings |
 | Default Value | Unchecked for new installs. Checked during the 3.11.4 update on sites that already had Link Existing Users on, with an admin notice asking you to review it. |
-| Example Value | `true` |
+| Example Value | — |
 {: .setting }
 
 <!-- /setting-table: link_unverified_users -->
 
-**Constant example:**
+{: .warning-title }
+> Security Implications
+>
+> - Only enable this if your IDP stops people from using an email address or user name that belongs to someone else
+> - Otherwise anyone who can sign in to the IDP could log in as an existing WordPress user, including administrators
+> - Has no effect when the IDP sends `email_verified: false`; those accounts are never linked
 
-```php
-define( 'OIDC_LINK_EXISTING_USERS', true );
-define( 'OIDC_LINK_UNVERIFIED_USERS', true );
-```
+**When to Use:**
 
-**When to Enable:**
 - Your IDP doesn't send `email_verified` (for example, Microsoft Entra ID) and existing users can no longer log in
 - You link accounts by user name
 - [Email Formatting](#email-formatting) builds the address from a claim other than `email` (since 3.11.7)
 
-**Security Implications:**
-- Only enable this if your IDP stops people from using an email address or user name that belongs to someone else
-- Otherwise anyone who can sign in to the IDP could log in as an existing WordPress user, including administrators
-- Has no effect when the IDP sends `email_verified: false`; those accounts are never linked
-
-**Checking your IDP:**
-1. Turn this setting off and turn on [Enable Logging](#enable-logging)
-2. Create a WordPress test user whose email matches an IDP account that has never logged in to the site
-3. Log in with that IDP account
-4. If the login works, your IDP sends `email_verified` and you can leave this setting off. If the log shows `link-requires-verified-email`, your IDP doesn't send it.
-
 **Notes:**
+
 - Added in 3.11.4
 - Only affects the first login that links an account. Users already linked to their IDP identity keep logging in either way.
 - Turning the setting off also clears the admin notice
+- **Checking your IDP**:
+  1. Turn this setting off and turn on [Enable Logging](#enable-logging)
+  2. Create a WordPress test user whose email matches an IDP account that has never logged in to the site
+  3. Log in with that IDP account
+  4. If the login works, your IDP sends `email_verified` and you can leave this setting off. If the log shows `link-requires-verified-email`, your IDP doesn't send it.
 
 **Related Settings:** [Link Existing Users](#link-existing-users), [Identify with User Name](#identify-with-user-name)
 
@@ -964,11 +1049,12 @@ define( 'OIDC_LINK_UNVERIFIED_USERS', true );
 <!-- setting: create_if_does_not_exist -->
 ### Create user if does not exist
 
+Automatically create WordPress users for new IDP users.
+
 <!-- setting-table: create_if_does_not_exist -->
 
 | Setting Name | `create_if_does_not_exist` |
 |---|---|
-| Purpose | Automatically create WordPress users for new IDP users. |
 | Environment Variable | `OIDC_CREATE_IF_DOES_NOT_EXIST` |
 | Location | Settings > OpenID Connect Client > WordPress User Settings |
 | Default Value | Checked (create new users) |
@@ -977,19 +1063,27 @@ define( 'OIDC_LINK_UNVERIFIED_USERS', true );
 
 <!-- /setting-table: create_if_does_not_exist -->
 
-**Behavior:**
-- **If checked**: New WordPress user created automatically on first login
-- **If unchecked**: Authentication fails if user doesn't exist in WordPress
+{: .warning-title }
+> Security Implications
+>
+> - Anyone who can log in through your IDP client gets a WordPress account, with the site's default role (**Settings > General > New User Default Role**).
+> - Limit who can authenticate at the IDP (for example by assigning the application to specific users or groups), or veto creation with the [`openid-connect-generic-user-creation-test`](../extend/hooks.md#openid-connect-generic-user-creation-test) filter.
 
-**When to Disable:**
-- You want to pre-create all users manually
-- You need approval process before granting access
-- You want to control exactly who can access the site
+**When to Use:**
+
+- **Disable it when**:
+  - You want to pre-create all users manually
+  - You need approval process before granting access
+  - You want to control exactly who can access the site
 
 **Notes:**
+
 - New users are created with Subscriber role by default
 - Use `openid-connect-generic-user-creation-test` filter for additional control
 - Use `openid-connect-generic-user-create` action to customize new users
+- **Behavior**:
+  - **If checked**: New WordPress user created automatically on first login
+  - **If unchecked**: Authentication fails if user doesn't exist in WordPress
 
 <!-- /setting: create_if_does_not_exist -->
 
@@ -998,11 +1092,12 @@ define( 'OIDC_LINK_UNVERIFIED_USERS', true );
 <!-- setting: redirect_user_back -->
 ### Redirect Back to Origin Page
 
+Redirect users back to the page where they clicked the login button.
+
 <!-- setting-table: redirect_user_back -->
 
 | Setting Name | `redirect_user_back` |
 |---|---|
-| Purpose | Redirect users back to the page where they clicked the login button. |
 | Environment Variable | `OIDC_REDIRECT_USER_BACK` |
 | Location | Settings > OpenID Connect Client > WordPress User Settings |
 | Default Value | Unchecked (don't redirect back) |
@@ -1011,18 +1106,20 @@ define( 'OIDC_LINK_UNVERIFIED_USERS', true );
 
 <!-- /setting-table: redirect_user_back -->
 
-**Behavior:**
-- **If unchecked**: Users go to WordPress admin dashboard after login
-- **If checked**: Users return to the page where they initiated login
+**When to Use:**
 
-**When to Enable:**
 - Using WooCommerce or other front-end login flows
 - You want users to continue their activity after logging in
 - You have custom login buttons on various pages
 
-**Examples:**
-- User on "My Account" page → login → returns to "My Account" page
-- User on checkout page → login → returns to checkout
+**Notes:**
+
+- **Behavior**:
+  - **If unchecked**: Users go to WordPress admin dashboard after login
+  - **If checked**: Users return to the page where they initiated login
+- **Examples**:
+  - User on "My Account" page → login → returns to "My Account" page
+  - User on checkout page → login → returns to checkout
 
 <!-- /setting: redirect_user_back -->
 
@@ -1031,11 +1128,12 @@ define( 'OIDC_LINK_UNVERIFIED_USERS', true );
 <!-- setting: redirect_on_logout -->
 ### Redirect to the login screen when session is expired
 
+Meant to send users to the login screen when their access token expires. Has no effect since 3.10.0.
+
 <!-- setting-table: redirect_on_logout -->
 
 | Setting Name | `redirect_on_logout` |
 |---|---|
-| Purpose | Meant to send users to the login screen when their access token expires. Has no effect since 3.10.0. |
 | Environment Variable | `OIDC_REDIRECT_ON_LOGOUT` |
 | Location | Settings > OpenID Connect Client > WordPress User Settings |
 | Default Value | Checked |
@@ -1047,10 +1145,12 @@ define( 'OIDC_LINK_UNVERIFIED_USERS', true );
 {: .important }
 > This setting has had no effect since 3.10.0, whether it's checked or not.
 
-**What happens when an access token expires:**
-- If the plugin can refresh the token (see [Token Refresh Enable](#token-refresh-enable)), the user stays logged in.
-- If refreshing fails, the user is logged out and sent to the login screen with an error message.
-- If there is no refresh token, nothing happens: the WordPress login session continues until it ends on its own.
+**Notes:**
+
+- **What happens when an access token expires**:
+  - If the plugin can refresh the token (see [Token Refresh Enable](#token-refresh-enable)), the user stays logged in.
+  - If refreshing fails, the user is logged out and sent to the login screen with an error message.
+  - If there is no refresh token, nothing happens: the WordPress login session continues until it ends on its own.
 
 <!-- /setting: redirect_on_logout -->
 
@@ -1063,11 +1163,12 @@ Settings for debugging and troubleshooting.
 <!-- setting: enable_logging -->
 ### Enable Logging
 
+Enable simple logging for debugging authentication issues.
+
 <!-- setting-table: enable_logging -->
 
 | Setting Name | `enable_logging` |
 |---|---|
-| Purpose | Enable simple logging for debugging authentication issues. |
 | Environment Variable | `OIDC_ENABLE_LOGGING` |
 | Location | Settings > OpenID Connect Client > Log Settings |
 | Default Value | Unchecked (logging disabled) |
@@ -1076,19 +1177,27 @@ Settings for debugging and troubleshooting.
 
 <!-- /setting-table: enable_logging -->
 
-**When to Enable:**
+{: .warning-title }
+> Security Implications
+>
+> - Logs can contain personal data: usernames, login URLs, and the claims from ID tokens that failed validation.
+> - Turn logging off when you've finished debugging, and keep [Log Limit](#log-limit) low.
+
+**When to Use:**
+
 - Troubleshooting authentication problems
 - Investigating user creation issues
 - Debugging IDP integration
 
-**Log Location:**
-- View logs at Settings > OpenID Connect Client > Logs section
-- Logs stored as WordPress option in database
+**Notes:**
 
-**⚠️ Performance Warning:**
-- Logs can grow large and impact database performance
-- Only enable when actively troubleshooting
-- Disable after resolving issues
+- **Log Location**:
+  - View logs at Settings > OpenID Connect Client > Logs section
+  - Logs stored as WordPress option in database
+- **⚠️ Performance Warning**:
+  - Logs can grow large and impact database performance
+  - Only enable when actively troubleshooting
+  - Disable after resolving issues
 
 <!-- /setting: enable_logging -->
 
@@ -1097,11 +1206,12 @@ Settings for debugging and troubleshooting.
 <!-- setting: log_limit -->
 ### Log Limit
 
+Maximum number of log entries to keep in the database.
+
 <!-- setting-table: log_limit -->
 
 | Setting Name | `log_limit` |
 |---|---|
-| Purpose | Maximum number of log entries to keep in the database. |
 | Environment Variable | `OIDC_LOG_LIMIT` |
 | Location | Settings > OpenID Connect Client > Log Settings |
 | Default Value | `1000` |
@@ -1110,15 +1220,15 @@ Settings for debugging and troubleshooting.
 
 <!-- /setting-table: log_limit -->
 
-**Recommendations:**
-- **Most sites:** Keep default (1000)
-- **High-traffic sites:** Consider reducing to 100-500
-- **Active debugging:** Temporarily increase to 5000
-
 **Notes:**
+
 - Logs are stored in `wp_options` table
 - Older entries are automatically deleted when limit is reached
 - Reducing this value doesn't immediately delete old logs (next log event will trim)
+- **Recommendations**:
+  - **Most sites:** Keep default (1000)
+  - **High-traffic sites:** Consider reducing to 100-500
+  - **Active debugging:** Temporarily increase to 5000
 
 <!-- /setting: log_limit -->
 
