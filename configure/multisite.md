@@ -32,9 +32,9 @@ define( 'OIDC_ISSUER', 'https://idp.example.com' );
 define( 'OIDC_CREATE_IF_DOES_NOT_EXIST', true );
 ```
 
-Settings without a constant (such as the identity and display name claim keys) are still set on each site. See [Settings Without Constants](constants.md#settings-without-constants).
+Every setting has a constant except [Disable SSL Verify and Allow Internal IDP](constants.md#settings-without-constants), which are set on each site. See [All Constants](constants.md#all-constants) for the full list.
 
-**Note:** A field disabled by a constant still shows its value on the settings page, including the Client Secret, to anyone who can open that page.
+**Note:** A field disabled by a constant still shows its value on the settings page to anyone who can open that page, except the Client Secret, which shows a stand-in.
 
 ---
 
