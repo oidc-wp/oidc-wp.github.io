@@ -11,7 +11,7 @@ This page sets up the plugin for development and runs the same checks as CI. It 
 
 - [Git](https://git-scm.com/)
 - PHP 8.2 or newer, and [Composer](https://getcomposer.org/download/)
-- [Node.js](https://nodejs.org/) 20 (see `.nvmrc`), for the build tasks
+- [Node.js](https://nodejs.org/) 24 (see `.nvmrc`), for the build tasks
 - [Docker](https://docs.docker.com/get-docker/), or any MySQL 8 server, for the test database
 
 ## Install
