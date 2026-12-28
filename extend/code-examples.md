@@ -130,6 +130,39 @@ add_filter(
 
 ## Security & Access Control
 
+### Skip the Two Factor Plugin's Prompt for OpenID Connect Logins
+
+If your IDP already asks for multi-factor authentication (MFA), skip the second prompt from the [Two Factor](https://wordpress.org/plugins/two-factor/) plugin. Password logins still get it. Requires Two Factor 0.17.0 or later.
+
+```php
+/**
+ * Skip the Two Factor prompt for the user logging in with OpenID Connect
+ */
+add_action(
+	'openid-connect-generic-update-user-using-current-claim',
+	function ( $oidc_user ) {
+		// Added only during an OpenID Connect login, so password logins aren't affected.
+		add_filter(
+			'two_factor_is_required_for_user',
+			function ( $required, $user ) use ( $oidc_user ) {
+				return $user->ID === $oidc_user->ID ? false : $required;
+			},
+			10,
+			2
+		);
+	}
+);
+```
+
+{: .warning-title }
+> Security Implications
+>
+> - Only use this if your IDP requires MFA for everyone who can log in to the site. Otherwise, users without MFA at the IDP log in with one factor.
+
+**See Also:** with Login Type set to Auto Login, password logins need the plugin's code form left alone: [`openid-connect-generic-auto-login-skip-actions`](hooks.md#openid-connect-generic-auto-login-skip-actions), Example 2.
+
+---
+
 ### Prevent Concurrent Sessions
 
 Allow only one active session per user at a time.

@@ -104,6 +104,29 @@ if ( false !== $oidc_secret && '' !== $oidc_secret ) {
 
 To change settings in code without locking them, use the [`openid-connect-generic-settings`](../extend/hooks.md#openid-connect-generic-settings) filter instead.
 
+## Set Settings with WP-CLI
+
+To change a stored setting from a deployment script, use `wp option patch insert` with the setting's name from the [Settings Reference](settings.md):
+
+```bash
+wp option patch insert openid_connect_generic_settings state_time_limit 600
+wp option patch insert openid_connect_generic_settings password_login_roles '["administrator"]' --format=json
+```
+
+Use `insert` rather than `update`. A setting isn't stored until it's first saved, and `update` fails for one that isn't stored yet (`No data exists for key`). `insert` adds the setting, or replaces its value if it's already stored.
+
+On a new site where the plugin's settings have never been saved, create the option first:
+
+```bash
+wp option add openid_connect_generic_settings '{}' --format=json
+```
+
+- **Defaults:** settings you don't store keep their default values, so you don't need to save the settings page after an update.
+- **Checkboxes:** `1` (on) or `0` (off).
+- **Lists:** JSON, with `--format=json`. An empty list (`[]`) for `password_login_roles` blocks password logins for every role, including administrators, when [Password Login](settings.md#password-login) is `roles`.
+- **Constants:** a setting set with a constant keeps the constant's value.
+- **No checks:** WP-CLI doesn't check values the way the settings page does, so check the name and value first.
+
 ## Troubleshooting
 
 **A constant has no effect:**
