@@ -16,17 +16,23 @@ Complete reference for all hooks (filters and actions) provided by the plugin.
 
 **Filters** modify data and must return a value:
 ```php
-add_filter('hook-name', function($value) {
-    // Modify $value
-    return $value;
-});
+add_filter(
+	'hook-name',
+	function ( $value ) {
+		// Modify $value.
+		return $value;
+	}
+);
 ```
 
 **Actions** trigger events and don't return values:
 ```php
-add_action('hook-name', function($data) {
-    // React to event
-});
+add_action(
+	'hook-name',
+	function ( $data ) {
+		// React to event.
+	}
+);
 ```
 
 Learn more: [WordPress Plugin API](https://developer.wordpress.org/plugins/hooks/)
@@ -53,35 +59,45 @@ Learn more: [WordPress Plugin API](https://developer.wordpress.org/plugins/hooks
 
 **Example 1: Block Specific Users**
 ```php
-add_filter('openid-connect-generic-user-login-test', function($result, $user_claim) {
-    // Block specific email addresses
-    $blocked_emails = ['terry@example.com', 'spam@example.com'];
+add_filter(
+	'openid-connect-generic-user-login-test',
+	function ( $result, $user_claim ) {
+		// Block specific email addresses.
+		$blocked_emails = array( 'terry@example.com', 'spam@example.com' );
 
-    if (isset($user_claim['email']) && in_array($user_claim['email'], $blocked_emails)) {
-        return false;
-    }
+		if ( isset( $user_claim['email'] ) && in_array( $user_claim['email'], $blocked_emails, true ) ) {
+			return false;
+		}
 
-    return $result;
-}, 10, 2);
+		return $result;
+	},
+	10,
+	2
+);
 ```
 
 **Example 2: Domain Whitelist**
 ```php
-add_filter('openid-connect-generic-user-login-test', function($result, $user_claim) {
-    // Only allow users from specific domains
-    $allowed_domains = ['company.com', 'subsidiary.com'];
+add_filter(
+	'openid-connect-generic-user-login-test',
+	function ( $result, $user_claim ) {
+		// Only allow users from specific domains.
+		$allowed_domains = array( 'company.com', 'subsidiary.com' );
 
-    if (isset($user_claim['email'])) {
-        $email_parts = explode('@', $user_claim['email']);
-        $domain = isset($email_parts[1]) ? $email_parts[1] : '';
+		if ( isset( $user_claim['email'] ) ) {
+			$email_parts = explode( '@', $user_claim['email'] );
+			$domain      = isset( $email_parts[1] ) ? $email_parts[1] : '';
 
-        if (!in_array($domain, $allowed_domains)) {
-            return false;
-        }
-    }
+			if ( ! in_array( $domain, $allowed_domains, true ) ) {
+				return false;
+			}
+		}
 
-    return $result;
-}, 10, 2);
+		return $result;
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
@@ -109,34 +125,44 @@ add_filter('openid-connect-generic-user-login-test', function($result, $user_cla
 
 **Example 1: Block External Domains**
 ```php
-add_filter('openid-connect-generic-user-creation-test', function($result, $user_claim) {
-    // Don't allow anyone from example.com to create an account
-    if (isset($user_claim['email'])) {
-        $email_parts = explode('@', $user_claim['email']);
-        $domain = isset($email_parts[1]) ? $email_parts[1] : '';
+add_filter(
+	'openid-connect-generic-user-creation-test',
+	function ( $result, $user_claim ) {
+		// Don't allow anyone from example.com to create an account.
+		if ( isset( $user_claim['email'] ) ) {
+			$email_parts = explode( '@', $user_claim['email'] );
+			$domain      = isset( $email_parts[1] ) ? $email_parts[1] : '';
 
-        if ($domain === 'example.com') {
-            return false;
-        }
-    }
+			if ( $domain === 'example.com' ) {
+				return false;
+			}
+		}
 
-    return $result;
-}, 10, 2);
+		return $result;
+	},
+	10,
+	2
+);
 ```
 
 **Example 2: Require Specific IDP Group**
 ```php
-add_filter('openid-connect-generic-user-creation-test', function($result, $user_claim) {
-    // Only create accounts for users in "approved_users" group
-    if (isset($user_claim['groups']) && is_array($user_claim['groups'])) {
-        if (in_array('approved_users', $user_claim['groups'])) {
-            return true;
-        }
-    }
+add_filter(
+	'openid-connect-generic-user-creation-test',
+	function ( $result, $user_claim ) {
+		// Only create accounts for users in "approved_users" group.
+		if ( isset( $user_claim['groups'] ) && is_array( $user_claim['groups'] ) ) {
+			if ( in_array( 'approved_users', $user_claim['groups'], true ) ) {
+				return true;
+			}
+		}
 
-    // User not in approved group
-    return false;
-}, 10, 2);
+		// User not in approved group.
+		return false;
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
@@ -165,39 +191,49 @@ add_filter('openid-connect-generic-user-creation-test', function($result, $user_
 
 **Example 1: Send Welcome Email**
 ```php
-add_action('openid-connect-generic-user-create', function($user, $user_claim) {
-    // Send welcome email to new user
-    $to = $user->user_email;
-    $subject = 'Welcome to ' . get_bloginfo('name');
-    $message = "Hi {$user->first_name},\n\n";
-    $message .= "Your account has been created.\n\n";
-    $message .= "Username: {$user->user_login}\n";
-    $message .= "Site: " . home_url() . "\n\n";
-    $message .= "Thanks!";
+add_action(
+	'openid-connect-generic-user-create',
+	function ( $user, $user_claim ) {
+		// Send welcome email to new user.
+		$to       = $user->user_email;
+		$subject  = 'Welcome to ' . get_bloginfo( 'name' );
+		$message  = "Hi {$user->first_name},\n\n";
+		$message .= "Your account has been created.\n\n";
+		$message .= "Username: {$user->user_login}\n";
+		$message .= 'Site: ' . home_url() . "\n\n";
+		$message .= 'Thanks!';
 
-    wp_mail($to, $subject, $message);
-}, 10, 2);
+		wp_mail( $to, $subject, $message );
+	},
+	10,
+	2
+);
 ```
 
 **Example 2: Assign Custom Metadata**
 ```php
-add_action('openid-connect-generic-user-create', function($user, $user_claim) {
-    // Store additional IDP data as user meta
-    if (isset($user_claim['department'])) {
-        update_user_meta($user->ID, 'department', sanitize_text_field($user_claim['department']));
-    }
+add_action(
+	'openid-connect-generic-user-create',
+	function ( $user, $user_claim ) {
+		// Store additional IDP data as user meta.
+		if ( isset( $user_claim['department'] ) ) {
+			update_user_meta( $user->ID, 'department', sanitize_text_field( $user_claim['department'] ) );
+		}
 
-    if (isset($user_claim['employee_id'])) {
-        update_user_meta($user->ID, 'employee_id', sanitize_text_field($user_claim['employee_id']));
-    }
+		if ( isset( $user_claim['employee_id'] ) ) {
+			update_user_meta( $user->ID, 'employee_id', sanitize_text_field( $user_claim['employee_id'] ) );
+		}
 
-    if (isset($user_claim['phone_number'])) {
-        update_user_meta($user->ID, 'phone', sanitize_text_field($user_claim['phone_number']));
-    }
+		if ( isset( $user_claim['phone_number'] ) ) {
+			update_user_meta( $user->ID, 'phone', sanitize_text_field( $user_claim['phone_number'] ) );
+		}
 
-    // Track account creation date
-    update_user_meta($user->ID, 'oidc_account_created', current_time('mysql'));
-}, 10, 2);
+		// Track account creation date.
+		update_user_meta( $user->ID, 'oidc_account_created', current_time( 'mysql' ) );
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
@@ -225,15 +261,18 @@ add_action('openid-connect-generic-user-create', function($user, $user_claim) {
 
 **Example 1: Track Login Count**
 ```php
-add_action('openid-connect-generic-user-update', function($uid) {
-    // Increment login counter
-    $login_count = (int) get_user_meta($uid, 'login_count', true);
-    $login_count++;
-    update_user_meta($uid, 'login_count', $login_count);
+add_action(
+	'openid-connect-generic-user-update',
+	function ( $uid ) {
+		// Increment login counter.
+		$login_count = (int) get_user_meta( $uid, 'login_count', true );
+		$login_count++;
+		update_user_meta( $uid, 'login_count', $login_count );
 
-    // Update last login timestamp
-    update_user_meta($uid, 'last_login', current_time('mysql'));
-});
+		// Update last login timestamp.
+		update_user_meta( $uid, 'last_login', current_time( 'mysql' ) );
+	}
+);
 ```
 
 **Notes:**
@@ -260,47 +299,57 @@ add_action('openid-connect-generic-user-update', function($uid) {
 
 **Example 1: Role Synchronization**
 ```php
-add_action('openid-connect-generic-update-user-using-current-claim', function($user, $user_claim) {
-    // Update WordPress role based on IDP groups on every login
-    if (!empty($user_claim['groups'])) {
-        if (in_array('wordpress-admins', $user_claim['groups'])) {
-            $user->set_role('administrator');
-        } elseif (in_array('wordpress-editors', $user_claim['groups'])) {
-            $user->set_role('editor');
-        } else {
-            $user->set_role('subscriber');
-        }
-    }
-}, 10, 2);
+add_action(
+	'openid-connect-generic-update-user-using-current-claim',
+	function ( $user, $user_claim ) {
+		// Update WordPress role based on IDP groups on every login.
+		if ( ! empty( $user_claim['groups'] ) ) {
+			if ( in_array( 'wordpress-admins', $user_claim['groups'], true ) ) {
+				$user->set_role( 'administrator' );
+			} elseif ( in_array( 'wordpress-editors', $user_claim['groups'], true ) ) {
+				$user->set_role( 'editor' );
+			} else {
+				$user->set_role( 'subscriber' );
+			}
+		}
+	},
+	10,
+	2
+);
 ```
 
 **Example 2: Sync Profile Data**
 ```php
-add_action('openid-connect-generic-update-user-using-current-claim', function($user, $user_claim) {
-    // Update user profile with latest IDP data
-    $update_data = ['ID' => $user->ID];
+add_action(
+	'openid-connect-generic-update-user-using-current-claim',
+	function ( $user, $user_claim ) {
+		// Update user profile with latest IDP data.
+		$update_data = array( 'ID' => $user->ID );
 
-    if (!empty($user_claim['given_name'])) {
-        $update_data['first_name'] = sanitize_text_field($user_claim['given_name']);
-    }
+		if ( ! empty( $user_claim['given_name'] ) ) {
+			$update_data['first_name'] = sanitize_text_field( $user_claim['given_name'] );
+		}
 
-    if (!empty($user_claim['family_name'])) {
-        $update_data['last_name'] = sanitize_text_field($user_claim['family_name']);
-    }
+		if ( ! empty( $user_claim['family_name'] ) ) {
+			$update_data['last_name'] = sanitize_text_field( $user_claim['family_name'] );
+		}
 
-    if (count($update_data) > 1) {
-        wp_update_user($update_data);
-    }
+		if ( count( $update_data ) > 1 ) {
+			wp_update_user( $update_data );
+		}
 
-    // Update user meta
-    if (!empty($user_claim['department'])) {
-        update_user_meta($user->ID, 'department', sanitize_text_field($user_claim['department']));
-    }
+		// Update user meta.
+		if ( ! empty( $user_claim['department'] ) ) {
+			update_user_meta( $user->ID, 'department', sanitize_text_field( $user_claim['department'] ) );
+		}
 
-    if (!empty($user_claim['job_title'])) {
-        update_user_meta($user->ID, 'job_title', sanitize_text_field($user_claim['job_title']));
-    }
-}, 10, 2);
+		if ( ! empty( $user_claim['job_title'] ) ) {
+			update_user_meta( $user->ID, 'job_title', sanitize_text_field( $user_claim['job_title'] ) );
+		}
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
@@ -328,29 +377,39 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 
 **Example 1: Custom Email Domain**
 ```php
-add_filter('openid-connect-generic-alter-user-data', function($user_data, $user_claim) {
-    // Replace real email with internal domain
-    if (!empty($user_data['user_email'])) {
-        $email_parts = explode('@', $user_data['user_email']);
-        if (isset($email_parts[0])) {
-            $user_data['user_email'] = $email_parts[0] . '@internal.company.com';
-        }
-    }
+add_filter(
+	'openid-connect-generic-alter-user-data',
+	function ( $user_data, $user_claim ) {
+		// Replace real email with internal domain.
+		if ( ! empty( $user_data['user_email'] ) ) {
+			$email_parts = explode( '@', $user_data['user_email'] );
+			if ( isset( $email_parts[0] ) ) {
+				$user_data['user_email'] = $email_parts[0] . '@internal.company.com';
+			}
+		}
 
-    return $user_data;
-}, 10, 2);
+		return $user_data;
+	},
+	10,
+	2
+);
 ```
 
 **Example 2: Custom Username Generation**
 ```php
-add_filter('openid-connect-generic-alter-user-data', function($user_data, $user_claim) {
-    // Generate username from employee ID instead of email
-    if (!empty($user_claim['employee_id'])) {
-        $user_data['user_login'] = 'emp_' . sanitize_user($user_claim['employee_id']);
-    }
+add_filter(
+	'openid-connect-generic-alter-user-data',
+	function ( $user_data, $user_claim ) {
+		// Generate username from employee ID instead of email.
+		if ( ! empty( $user_claim['employee_id'] ) ) {
+			$user_data['user_login'] = 'emp_' . sanitize_user( $user_claim['employee_id'] );
+		}
 
-    return $user_data;
-}, 10, 2);
+		return $user_data;
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
@@ -412,16 +471,19 @@ add_filter(
 
 **Example 1: Admin Login Alert**
 ```php
-add_action('openid-connect-generic-user-logged-in', function($user) {
-    // Send alert when admin logs in
-    if (in_array('administrator', $user->roles)) {
-        $to = get_option('admin_email');
-        $subject = 'Admin Login Alert';
-        $message = "Admin user {$user->user_login} logged in via OpenID Connect at " . current_time('mysql');
+add_action(
+	'openid-connect-generic-user-logged-in',
+	function ( $user ) {
+		// Send alert when admin logs in.
+		if ( in_array( 'administrator', $user->roles, true ) ) {
+			$to      = get_option( 'admin_email' );
+			$subject = 'Admin Login Alert';
+			$message = "Admin user {$user->user_login} logged in via OpenID Connect at " . current_time( 'mysql' );
 
-        wp_mail($to, $subject, $message);
-    }
-});
+			wp_mail( $to, $subject, $message );
+		}
+	}
+);
 ```
 
 **Notes:**
@@ -432,7 +494,188 @@ add_action('openid-connect-generic-user-logged-in', function($user) {
 
 ---
 
+### `openid-connect-generic-backchannel-logout`
+
+**Type:** Action
+**Purpose:** React after a [back-channel logout](../configure/settings.md#back-channel-logout) has ended a user's WordPress sessions.
+
+**Parameters:**
+- `$user` (`WP_User`) - The user who was logged out
+- `$claims` (array) - The logout token's claims, such as `sub`, `sid` and `iss`
+
+**Use Cases:**
+- Clear data your site keeps for a user's session
+- Record logouts that came from the IDP
+
+**Example: Clear a User's Cached Data**
+```php
+add_action(
+	'openid-connect-generic-backchannel-logout',
+	function ( $user, $claims ) {
+		delete_user_meta( $user->ID, 'my_plugin_dashboard_cache' );
+	},
+	10,
+	2
+);
+```
+
+**Notes:**
+- Since 3.13.0
+- Only fires when [Back-Channel Logout](../configure/settings.md#back-channel-logout) is on and the logout token is valid.
+- Doesn't fire for a user who isn't on the site, or a `sid` that matches no session.
+
+---
+
 ## Security & Authentication Hooks
+
+### `openid-connect-generic-private-site-allowed-public`
+
+**Type:** Filter
+**Purpose:** Keep chosen requests public while [Enforce Privacy](../configure/settings.md#enforce-privacy) is on, so visitors who aren't logged in aren't sent to log in.
+
+**Parameters:**
+- `$public` (bool) - Whether visitors who aren't logged in may see the request. Default `false`.
+
+**Return:** `true` to keep the request public. Anything else keeps it private.
+
+**Use Cases:**
+- A contact or landing page anyone may see
+- A kiosk or office network that sees the site without logging in
+
+**Example 1: A Public Page**
+```php
+add_filter(
+	'openid-connect-generic-private-site-allowed-public',
+	function ( $public ) {
+		return is_page( 'contact' ) ? true : $public;
+	}
+);
+```
+
+**Example 2: An Office Network**
+```php
+add_filter(
+	'openid-connect-generic-private-site-allowed-public',
+	function ( $public ) {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		return '203.0.113.10' === $ip ? true : $public;
+	}
+);
+```
+
+**Notes:**
+- Since 3.13.0
+- Runs on `template_redirect`, so conditional tags such as `is_page()` work.
+- It only skips the redirect to the login page: comments, pingbacks and trackbacks stay closed, and feeds still show "Private site".
+- Feeds, embeds (`/page/embed/`) and `robots.txt` are requests too, so a broad callback makes them public as well.
+- Blocks or scripts on a public page that call the REST API also need [`openid-connect-generic-private-site-rest-allowed-public`](#openid-connect-generic-private-site-rest-allowed-public).
+- Theme menus and widgets on a public page can show the titles of private content.
+
+**Related Hooks:** [`openid-connect-generic-private-site-rest-allowed-public`](#openid-connect-generic-private-site-rest-allowed-public)
+
+---
+
+### `openid-connect-generic-private-site-rest-allowed-public`
+
+**Type:** Filter
+**Purpose:** Keep chosen REST API requests public while [Enforce Privacy](../configure/settings.md#enforce-privacy) is on.
+
+**Parameters:**
+- `$public` (bool) - Whether visitors who aren't logged in may make the request. Default `false`.
+- `$request` (`WP_REST_Request`) - The request, with its route, method and parameters
+
+**Return:** `true` to keep the request public. Anything else refuses it with a 401.
+
+**Use Cases:**
+- A form plugin whose submissions go through the REST API
+- A webhook that another service calls
+
+**Example: Keep Contact Form 7 Submissions Working**
+```php
+add_filter(
+	'openid-connect-generic-private-site-rest-allowed-public',
+	function ( $public, $request ) {
+		return 0 === strpos( $request->get_route(), '/contact-form-7/v1/' ) ? true : $public;
+	},
+	10,
+	2
+);
+```
+
+**Notes:**
+- Since 3.13.0
+- Runs for each request in a batch and each embedded response. Preflight `OPTIONS` requests are always answered.
+- WordPress counts a cookie login for a REST request only when it sends a nonce (`X-WP-Nonce`), so theme or plugin scripts without one are refused too.
+
+**Related Hooks:** [`openid-connect-generic-private-site-allowed-public`](#openid-connect-generic-private-site-allowed-public)
+
+---
+
+### `openid-connect-generic-auto-login-skip-actions`
+
+**Type:** Filter
+**Purpose:** Keep other `wp-login.php` screens working when [Login Type](../configure/settings.md#login-type) is Auto Login, or a login link uses `force_redirect`. Auto Login sends every `wp-login.php` request to the IDP except the actions in this list.
+
+**Parameters:**
+- `$actions` (array) - The `wp-login.php` actions (the `action` query argument) to leave alone. Default `logout` and `postpass`.
+
+**Return:** The array of actions. Add to it; `logout` and `postpass` are always left alone, and a value that isn't an array is ignored.
+
+**Use Cases:**
+- Password resets for accounts that log in with a WordPress password
+- Another plugin's screen on `wp-login.php`, such as a two-factor code
+- A login form address for administrators who log in with a password
+
+**Example 1: Password Resets**
+```php
+add_filter(
+	'openid-connect-generic-auto-login-skip-actions',
+	function ( $actions ) {
+		$actions[] = 'lostpassword'; // The lost password form.
+		$actions[] = 'checkemail'; // "Check your email" after asking for a reset link.
+		$actions[] = 'resetpass'; // The reset link from the email and the new password form.
+		return $actions;
+	}
+);
+```
+
+**Example 2: The Two Factor Plugin**
+```php
+add_filter(
+	'openid-connect-generic-auto-login-skip-actions',
+	function ( $actions ) {
+		$actions[] = 'validate_2fa'; // The code form after logging in.
+		$actions[] = 'revalidate_2fa'; // Confirming the code again for sensitive changes.
+		return $actions;
+	}
+);
+```
+
+**Example 3: A Login Form Address for Administrators**
+```php
+add_filter(
+	'openid-connect-generic-auto-login-skip-actions',
+	function ( $actions ) {
+		$actions[] = 'sso-bypass';
+		return $actions;
+	}
+);
+```
+
+WordPress shows its normal login form for an action it doesn't know, so `https://example.com/wp-login.php?action=sso-bypass` shows the password form while everyone else is sent to the IDP. Anyone can open the address, so limit who can log in with a password with [Password Login](../configure/settings.md#password-login) set to roles and [Roles Allowed to Use a Password](../configure/settings.md#roles-allowed-to-use-a-password).
+
+**Notes:**
+- Since 3.13.0
+- Add the callback in a plugin or the theme's `functions.php`. The plugin reads the list on `init`, so a callback added on `init` or later (such as on `login_init`) is too late.
+- Runs on `wp-login.php` requests that have an `action`, `key` or `checkemail` query argument, when Auto Login is on or the request has `force_redirect`.
+- A request is left alone when its `action` is in the list, or the screen WordPress shows for it is: `checkemail` for a "Check your email" address (`wp-login.php?checkemail=confirm`), and `resetpass` for a reset link with a `key`. Names WordPress uses for the same screen match each other: `rp` and `resetpass`, `lostpassword` and `retrievepassword`. An action WordPress doesn't know is matched by its own name only.
+- Form submissions with a `wp-submit` field, such as the login, lost password and reset password forms, are never redirected, with or without this filter.
+- With Password Login on, users it blocks still can't reset their password, even if `lostpassword` is in the list.
+- On multisite, the lost password and reset password forms go to the main site's `wp-login.php`, so the callback must run there too.
+
+**Related Hooks:** [`openid-connect-generic-auth-url`](#openid-connect-generic-auth-url)
+
+---
 
 ### `openid-connect-generic-remember-me`
 
@@ -455,14 +698,19 @@ add_action('openid-connect-generic-user-logged-in', function($user) {
 
 **Example 1: Role-Based Session Duration**
 ```php
-add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $token_response, $id_token_claim, $user_claim, $subject_identity) {
-    // Give administrators 14-day sessions, regular users 2 days
-    if (in_array('administrator', $user->roles)) {
-        return true;  // 14 days
-    }
+add_filter(
+	'openid-connect-generic-remember-me',
+	function ( $remember_me, $user, $token_response, $id_token_claim, $user_claim, $subject_identity ) {
+		// Give administrators 14-day sessions, regular users 2 days.
+		if ( in_array( 'administrator', $user->roles, true ) ) {
+			return true;  // 14 days
+		}
 
-    return false;  // 2 days (default)
-}, 10, 6);
+		return false;  // 2 days (default)
+	},
+	10,
+	6
+);
 ```
 
 **Notes:**
@@ -486,10 +734,13 @@ add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $
 
 **Example: Log Responses Without a State**
 ```php
-add_action( 'openid-connect-generic-no-state-provided', function () {
-	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
-	error_log( 'OIDC: login response without a state from ' . $ip );
-} );
+add_action(
+	'openid-connect-generic-no-state-provided',
+	function () {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		error_log( 'OIDC: login response without a state from ' . $ip );
+	}
+);
 ```
 
 **Notes:**
@@ -516,22 +767,28 @@ add_action( 'openid-connect-generic-no-state-provided', function () {
 
 **Example 1: Security Logging**
 ```php
-add_action('openid-connect-generic-state-not-found', function($state) {
-    // Log the security event
-    error_log('OIDC Security: State not found - ' . $state . ' from IP ' . $_SERVER['REMOTE_ADDR']);
-});
+add_action(
+	'openid-connect-generic-state-not-found',
+	function ( $state ) {
+		// Log the security event.
+		error_log( 'OIDC Security: State not found - ' . $state . ' from IP ' . ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown' ) );
+	}
+);
 ```
 
 **Example 2: Admin Alert**
 ```php
-add_action('openid-connect-generic-state-not-found', function($state) {
-    // Send email alert for potential attack
-    $admin_email = get_option('admin_email');
-    $subject = 'OIDC Security Alert: State Not Found';
-    $message = "State not found: {$state}\nIP: {$_SERVER['REMOTE_ADDR']}\nTime: " . current_time('mysql');
+add_action(
+	'openid-connect-generic-state-not-found',
+	function ( $state ) {
+		// Send email alert for potential attack.
+		$admin_email = get_option( 'admin_email' );
+		$subject     = 'OIDC Security Alert: State Not Found';
+		$message     = "State not found: {$state}\nIP: " . ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown' ) . "\nTime: " . current_time( 'mysql' );
 
-    wp_mail($admin_email, $subject, $message);
-});
+		wp_mail( $admin_email, $subject, $message );
+	}
+);
 ```
 
 **Notes:**
@@ -561,15 +818,18 @@ add_action('openid-connect-generic-state-not-found', function($state) {
 
 **Example: Log Expiration Events**
 ```php
-add_action('openid-connect-generic-state-expired', function($state) {
-    // Log expired state for monitoring
-    error_log('OIDC: State expired - ' . $state . ' from IP ' . $_SERVER['REMOTE_ADDR']);
-});
+add_action(
+	'openid-connect-generic-state-expired',
+	function ( $state ) {
+		// Log expired state for monitoring.
+		error_log( 'OIDC: State expired - ' . $state . ' from IP ' . ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown' ) );
+	}
+);
 ```
 
 **Notes:**
 - Default state timeout is 180 seconds (3 minutes)
-- Can be increased via "State Time Limit" setting
+- Can be increased with the [State time limit](../configure/settings.md#state-time-limit) setting
 - Common causes:
   - User takes too long at IDP login screen
   - Multi-factor authentication delays
@@ -598,35 +858,45 @@ add_action('openid-connect-generic-state-expired', function($state) {
 
 **Example 1: Add Tracking Token**
 ```php
-add_filter('openid-connect-generic-new-state-value', function($state_value, $client) {
-    // Add custom tracking ID
-    $state_value['tracking_id'] = uniqid('track_', true);
-    $state_value['source_page'] = $_SERVER['REQUEST_URI'];
-    $state_value['timestamp'] = time();
+add_filter(
+	'openid-connect-generic-new-state-value',
+	function ( $state_value, $client ) {
+		// Add custom tracking ID.
+		$state_value['tracking_id'] = uniqid( 'track_', true );
+		$state_value['source_page'] = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$state_value['timestamp']   = time();
 
-    return $state_value;
-}, 10, 2);
+		return $state_value;
+	},
+	10,
+	2
+);
 ```
 
 **Example 2: Store Campaign Data**
 ```php
-add_filter('openid-connect-generic-new-state-value', function($state_value, $client) {
-    // Preserve UTM parameters through authentication
-    if (isset($_GET['utm_source'])) {
-        $state_value['utm_source'] = sanitize_text_field($_GET['utm_source']);
-    }
+add_filter(
+	'openid-connect-generic-new-state-value',
+	function ( $state_value, $client ) {
+		// Preserve UTM parameters through authentication.
+		if ( isset( $_GET['utm_source'] ) ) {
+			$state_value['utm_source'] = sanitize_text_field( wp_unslash( $_GET['utm_source'] ) );
+		}
 
-    if (isset($_GET['utm_campaign'])) {
-        $state_value['utm_campaign'] = sanitize_text_field($_GET['utm_campaign']);
-    }
+		if ( isset( $_GET['utm_campaign'] ) ) {
+			$state_value['utm_campaign'] = sanitize_text_field( wp_unslash( $_GET['utm_campaign'] ) );
+		}
 
-    return $state_value;
-}, 10, 2);
+		return $state_value;
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
 - State is stored as a transient with the state hash as the key
-- State lifetime is determined by "State Time Limit" setting (default 180 seconds)
+- State lifetime is determined by the [State time limit](../configure/settings.md#state-time-limit) setting (default 180 seconds)
 - Keep state data small - large data can cause issues
 - State is deleted after successful authentication
 - Use for temporary tracking only, not long-term storage
@@ -653,9 +923,12 @@ add_filter('openid-connect-generic-new-state-value', function($state_value, $cli
  *
  * @return string
  */
-add_filter( 'openid-connect-generic-browser-cookie-name', function ( $name ) {
-	return 'wordpress_oidc_browser';
-} );
+add_filter(
+	'openid-connect-generic-browser-cookie-name',
+	function ( $name ) {
+		return 'wordpress_oidc_browser';
+	}
+);
 ```
 
 **Notes:**
@@ -692,33 +965,39 @@ add_filter( 'openid-connect-generic-browser-cookie-name', function ( $name ) {
 
 **Example 1: Add Missing Claims**
 ```php
-add_filter('openid-connect-modify-token-response-before-validation', function($token_response) {
-    // Some IDPs don't include all required fields
-    // Add defaults if missing
-    if (!isset($token_response['token_type'])) {
-        $token_response['token_type'] = 'Bearer';
-    }
+add_filter(
+	'openid-connect-modify-token-response-before-validation',
+	function ( $token_response ) {
+		// Some IDPs don't include all required fields.
+		// Add defaults if missing.
+		if ( ! isset( $token_response['token_type'] ) ) {
+			$token_response['token_type'] = 'Bearer';
+		}
 
-    if (!isset($token_response['expires_in'])) {
-        $token_response['expires_in'] = 3600;
-    }
+		if ( ! isset( $token_response['expires_in'] ) ) {
+			$token_response['expires_in'] = 3600;
+		}
 
-    return $token_response;
-});
+		return $token_response;
+	}
+);
 ```
 
 **Example 2: IDP Compatibility Layer**
 ```php
-add_filter('openid-connect-modify-token-response-before-validation', function($token_response) {
-    // Handle non-standard IDP responses
-    // Example: IDP uses 'jwt' instead of 'id_token'
-    if (isset($token_response['jwt']) && ! isset($token_response['id_token'])) {
-        $token_response['id_token'] = $token_response['jwt'];
-        unset($token_response['jwt']);
-    }
+add_filter(
+	'openid-connect-modify-token-response-before-validation',
+	function ( $token_response ) {
+		// Handle non-standard IDP responses.
+		// Example: IDP uses 'jwt' instead of 'id_token'.
+		if ( isset( $token_response['jwt'] ) && ! isset( $token_response['id_token'] ) ) {
+			$token_response['id_token'] = $token_response['jwt'];
+			unset( $token_response['jwt'] );
+		}
 
-    return $token_response;
-});
+		return $token_response;
+	}
+);
 ```
 
 **Security Warning:**
@@ -751,35 +1030,41 @@ add_filter('openid-connect-modify-token-response-before-validation', function($t
 
 **Example 1: Normalize Claim Names**
 ```php
-add_filter('openid-connect-modify-id-token-claim-before-validation', function($id_token_claim) {
-    // Some IDPs use different claim names
-    // Normalize to standard OpenID Connect claims
+add_filter(
+	'openid-connect-modify-id-token-claim-before-validation',
+	function ( $id_token_claim ) {
+		// Some IDPs use different claim names.
+		// Normalize to standard OpenID Connect claims.
 
-    // Map 'emailAddress' to standard 'email'
-    if (isset($id_token_claim['emailAddress']) && ! isset($id_token_claim['email'])) {
-        $id_token_claim['email'] = $id_token_claim['emailAddress'];
-    }
+		// Map 'emailAddress' to standard 'email'.
+		if ( isset( $id_token_claim['emailAddress'] ) && ! isset( $id_token_claim['email'] ) ) {
+			$id_token_claim['email'] = $id_token_claim['emailAddress'];
+		}
 
-    // Map 'username' to 'preferred_username'
-    if (isset($id_token_claim['username']) && ! isset($id_token_claim['preferred_username'])) {
-        $id_token_claim['preferred_username'] = $id_token_claim['username'];
-    }
+		// Map 'username' to 'preferred_username'.
+		if ( isset( $id_token_claim['username'] ) && ! isset( $id_token_claim['preferred_username'] ) ) {
+			$id_token_claim['preferred_username'] = $id_token_claim['username'];
+		}
 
-    return $id_token_claim;
-});
+		return $id_token_claim;
+	}
+);
 ```
 
 **Example 2: Transform Group Claims**
 ```php
-add_filter('openid-connect-modify-id-token-claim-before-validation', function($id_token_claim) {
-    // Transform IDP's group format to array if it's a string
-    if (isset($id_token_claim['groups']) && is_string($id_token_claim['groups'])) {
-        // Split comma-separated string into array
-        $id_token_claim['groups'] = array_map('trim', explode(',', $id_token_claim['groups']));
-    }
+add_filter(
+	'openid-connect-modify-id-token-claim-before-validation',
+	function ( $id_token_claim ) {
+		// Transform IDP's group format to array if it's a string.
+		if ( isset( $id_token_claim['groups'] ) && is_string( $id_token_claim['groups'] ) ) {
+			// Split comma-separated string into array.
+			$id_token_claim['groups'] = array_map( 'trim', explode( ',', $id_token_claim['groups'] ) );
+		}
 
-    return $id_token_claim;
-});
+		return $id_token_claim;
+	}
+);
 ```
 
 **Security Warning:**
@@ -810,31 +1095,41 @@ add_filter('openid-connect-modify-id-token-claim-before-validation', function($i
 
 **Example 1: Add IDP-Specific Parameters**
 ```php
-add_filter('openid-connect-generic-alter-request', function($request, $operation) {
-    // Some IDPs require additional parameters
-    if ($operation === 'get-authentication-token') {
-        if (!isset($request['body'])) {
-            $request['body'] = [];
-        }
+add_filter(
+	'openid-connect-generic-alter-request',
+	function ( $request, $operation ) {
+		// Some IDPs require additional parameters.
+		if ( $operation === 'get-authentication-token' ) {
+			if ( ! isset( $request['body'] ) ) {
+				$request['body'] = array();
+			}
 
-        // Add custom parameter required by your IDP
-        $request['body']['resource'] = 'https://api.company.com';
-    }
+			// Add custom parameter required by your IDP.
+			$request['body']['resource'] = 'https://api.company.com';
+		}
 
-    return $request;
-}, 10, 2);
+		return $request;
+	},
+	10,
+	2
+);
 ```
 
 **Example 2: Increase Timeout for Slow IDPs**
 ```php
-add_filter('openid-connect-generic-alter-request', function($request, $operation) {
-    // Increase timeout for userinfo requests
-    if ($operation === 'get-userinfo') {
-        $request['timeout'] = 30; // 30 seconds instead of default 5
-    }
+add_filter(
+	'openid-connect-generic-alter-request',
+	function ( $request, $operation ) {
+		// Increase timeout for userinfo requests.
+		if ( $operation === 'get-userinfo' ) {
+			$request['timeout'] = 30; // 30 seconds instead of default 5
+		}
 
-    return $request;
-}, 10, 2);
+		return $request;
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
@@ -862,17 +1157,23 @@ add_filter('openid-connect-generic-alter-request', function($request, $operation
 
 **Example 1: Custom Branding**
 ```php
-add_filter('openid-connect-generic-login-button-text', function($text) {
-    return 'Login with Acme Corp SSO';
-});
+add_filter(
+	'openid-connect-generic-login-button-text',
+	function ( $text ) {
+		return 'Login with Acme Corp SSO';
+	}
+);
 ```
 
 **Example 2: Multi-Language Support**
 ```php
-add_filter('openid-connect-generic-login-button-text', function($text) {
-    // Use WordPress translation functions
-    return __('Sign in with Single Sign-On', 'my-theme');
-});
+add_filter(
+	'openid-connect-generic-login-button-text',
+	function ( $text ) {
+		// Use WordPress translation functions.
+		return __( 'Sign in with Single Sign-On', 'my-theme' );
+	}
+);
 ```
 
 **Notes:**
@@ -898,24 +1199,30 @@ add_filter('openid-connect-generic-login-button-text', function($text) {
 
 **Example 1: Force Re-Authentication**
 ```php
-add_filter('openid-connect-generic-auth-url', function($url) {
-    // Add prompt=login to force user to re-authenticate
-    $url .= '&prompt=login';
+add_filter(
+	'openid-connect-generic-auth-url',
+	function ( $url ) {
+		// Add prompt=login to force user to re-authenticate.
+		$url .= '&prompt=login';
 
-    return $url;
-});
+		return $url;
+	}
+);
 ```
 
 **Example 2: Conditional Parameters**
 ```php
-add_filter('openid-connect-generic-auth-url', function($url) {
-    // Add parameters based on context
-    if (isset($_GET['force_select_account'])) {
-        $url .= '&prompt=select_account';
-    }
+add_filter(
+	'openid-connect-generic-auth-url',
+	function ( $url ) {
+		// Add parameters based on context.
+		if ( isset( $_GET['force_select_account'] ) ) {
+			$url .= '&prompt=select_account';
+		}
 
-    return $url;
-});
+		return $url;
+	}
+);
 ```
 
 ---
@@ -935,14 +1242,17 @@ add_filter('openid-connect-generic-auth-url', function($url) {
 
 **Example 1: Conditional Redirect**
 ```php
-add_filter('openid-connect-generic-client-redirect-to', function($redirect_url) {
-    // Redirect to admin dashboard if admin parameter is set
-    if (isset($_GET['go_to_admin'])) {
-        return admin_url();
-    }
+add_filter(
+	'openid-connect-generic-client-redirect-to',
+	function ( $redirect_url ) {
+		// Redirect to admin dashboard if admin parameter is set.
+		if ( isset( $_GET['go_to_admin'] ) ) {
+			return admin_url();
+		}
 
-    return $redirect_url;
-});
+		return $redirect_url;
+	}
+);
 ```
 
 ---
@@ -972,19 +1282,24 @@ add_filter('openid-connect-generic-client-redirect-to', function($redirect_url) 
  *
  * @return string
  */
-add_filter( 'openid-connect-generic-redirect-uri', function ( $redirect_uri, $settings ) {
-	if ( empty( $settings->alternate_redirect_uri ) ) {
-		return $redirect_uri;
-	}
+add_filter(
+	'openid-connect-generic-redirect-uri',
+	function ( $redirect_uri, $settings ) {
+		if ( empty( $settings->alternate_redirect_uri ) ) {
+			return $redirect_uri;
+		}
 
-	return site_url( '/openid-connect-authorize' );
-}, 10, 2 );
+		return site_url( '/openid-connect-authorize' );
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
 - Since 3.12.0.
 - This changes only the URI that is sent. Requests to it must still reach the plugin's callback, and your IDP must allow it.
-- The redirect URI shown at the top of Settings > OpenID Connect Client includes this filter.
+- The redirect URI shown on the settings page's **URLs** tab includes this filter.
 
 **Related Hooks:** [openid-connect-generic-auth-url](#openid-connect-generic-auth-url), [openid-connect-generic-client-redirect-to](#openid-connect-generic-client-redirect-to)
 
@@ -1005,16 +1320,21 @@ add_filter( 'openid-connect-generic-redirect-uri', function ( $redirect_uri, $se
 
 **Example 1: Role-Based Redirect**
 ```php
-add_action('openid-connect-generic-redirect-user-back', function($redirect_url, $user) {
-    // Send admins to user management, others to homepage
-    if (in_array('administrator', $user->roles)) {
-        wp_redirect(admin_url('users.php'));
-        exit;
-    } else {
-        wp_redirect(home_url());
-        exit;
-    }
-}, 10, 2);
+add_action(
+	'openid-connect-generic-redirect-user-back',
+	function ( $redirect_url, $user ) {
+		// Send admins to user management, others to homepage.
+		if ( in_array( 'administrator', $user->roles, true ) ) {
+			wp_safe_redirect( admin_url( 'users.php' ) );
+			exit;
+		} else {
+			wp_safe_redirect( home_url() );
+			exit;
+		}
+	},
+	10,
+	2
+);
 ```
 
 **Notes:**
@@ -1039,42 +1359,55 @@ add_action('openid-connect-generic-redirect-user-back', function($redirect_url, 
 
 **Example 1: Add Custom Setting**
 ```php
-add_filter('openid-connect-generic-settings-fields', function($fields) {
-    $fields['custom_setting'] = [
-        'title' => 'Custom Feature',
-        'description' => 'Enable my custom feature',
-        'type' => 'checkbox',
-        'section' => 'authorization_settings',
-    ];
+add_filter(
+	'openid-connect-generic-settings-fields',
+	function ( $fields ) {
+		$fields['custom_setting'] = array(
+			'title'       => 'Custom Feature',
+			'description' => 'Enable my custom feature',
+			'type'        => 'checkbox',
+			'section'     => 'authorization_settings',
+		);
 
-    return $fields;
-});
+		return $fields;
+	}
+);
 ```
 
 **Example 2: Add Select Field**
 ```php
-add_filter('openid-connect-generic-settings-fields', function($fields) {
-    $fields['custom_environment'] = [
-        'title' => 'Environment',
-        'description' => 'Select deployment environment',
-        'type' => 'select',
-        'options' => [
-            'dev' => 'Development',
-            'staging' => 'Staging',
-            'production' => 'Production',
-        ],
-        'section' => 'client_settings',
-    ];
+add_filter(
+	'openid-connect-generic-settings-fields',
+	function ( $fields ) {
+		$fields['custom_environment'] = array(
+			'title'       => 'Environment',
+			'description' => 'Select deployment environment',
+			'type'        => 'select',
+			'options'     => array(
+				'dev'        => 'Development',
+				'staging'    => 'Staging',
+				'production' => 'Production',
+			),
+			'section'     => 'client_settings',
+		);
 
-    return $fields;
-});
+		return $fields;
+	}
+);
 ```
 
 **Notes:**
-- New settings are automatically saved to plugin options
-- **Access via**: `$settings = get_option('openid_connect_generic_settings', []);`
-- **Sections**: `client_settings`, `authorization_settings`, `user_settings`, `log_settings`
-- **Field types**: `text`, `checkbox`, `select`, `number`
+- Settings added this way are saved with the plugin's settings. Read them with `get_option( 'openid_connect_generic_settings' )`.
+- Give each new field a `section`. The plugin's sections, and the tab each one is on:
+  - **Connection:** `client_settings`, `endpoint_settings`
+  - **Login:** `login_settings`
+  - **Users:** `user_settings`, `profile_settings`, `session_settings`
+  - **Site Privacy:** `authorization_settings`
+  - **Advanced:** `advanced_settings`, `development_settings`
+  - **Logs:** `log_settings`
+- A section your code adds with `add_settings_section()` gets a tab of its own (since 3.13.0).
+- **Field types**: `text`, `number`, `checkbox`, `checkboxes`, `select`
+- The plugin places its own settings in its sections; changing one of their fields doesn't move it.
 
 ---
 
@@ -1095,32 +1428,83 @@ add_filter('openid-connect-generic-settings-fields', function($fields) {
 
 **Example 1: Settings from Environment Variables**
 ```php
-add_filter( 'openid-connect-generic-settings', function ( $settings ) {
-	$client_id = getenv( 'OIDC_CLIENT_ID' );
-	if ( false !== $client_id && '' !== $client_id ) {
-		$settings->client_id = $client_id;
+add_filter(
+	'openid-connect-generic-settings',
+	function ( $settings ) {
+		$client_id = getenv( 'OIDC_CLIENT_ID' );
+		if ( false !== $client_id && '' !== $client_id ) {
+			$settings->client_id = $client_id;
+		}
+		return $settings;
 	}
-	return $settings;
-} );
+);
 ```
 
 **Example 2: The Same Settings on Every Site of a Network**
 ```php
 // In a must-use plugin, so it runs for every site in the network.
-add_filter( 'openid-connect-generic-settings', function ( $settings ) {
-	$settings->login_type   = 'button';
-	$settings->identity_key = 'preferred_username';
-	$settings->nickname_key = 'preferred_username';
-	return $settings;
-} );
+add_filter(
+	'openid-connect-generic-settings',
+	function ( $settings ) {
+		$settings->login_type   = 'button';
+		$settings->identity_key = 'preferred_username';
+		$settings->nickname_key = 'preferred_username';
+		return $settings;
+	}
+);
+```
+
+**Example 3: The Client Secret from a File**
+```php
+// In a must-use plugin. Keep the file outside the web root.
+add_filter(
+	'openid-connect-generic-settings',
+	function ( $settings ) {
+		$file = '/var/secrets/oidc-client-secret';
+		if ( is_readable( $file ) ) {
+			$settings->client_secret = trim( file_get_contents( $file ) );
+		}
+		return $settings;
+	}
+);
 ```
 
 **Notes:**
+- Runs on every request, so cache the result of anything slow, such as a request to a secret manager.
 - Runs on WordPress's `init` action, so add the filter earlier: in a plugin, a must-use plugin or a theme's `functions.php`.
-- On the settings page, settings show the filtered values, and saving the page stores them in the database.
+- On the settings page, settings show the filtered values, and saving the page stores them in the database. The Client Secret is the exception: a filtered one is never stored.
 - For values that admins shouldn't change, [constants](../configure/constants.md) are simpler: a setting defined as a constant can't be changed on the settings page.
 
 **Related Hooks:** [`openid-connect-generic-settings-fields`](#openid-connect-generic-settings-fields)
+
+---
+
+### `openid-connect-generic-show-discovery-import`
+
+**Type:** Filter
+**Purpose:** Show or hide the discovery document import on the settings page.
+
+**Parameters:**
+- `$show` (bool) - Whether to show the import. Default `true`, or `false` when `OIDC_HIDE_DISCOVERY_IMPORT` is `true`.
+
+**Return:** Whether to show the import.
+
+**Use Cases:**
+- Stop admins from overwriting the endpoints on production
+
+**Example: Hide It on Production**
+```php
+add_filter(
+	'openid-connect-generic-show-discovery-import',
+	function ( $show ) {
+		return 'production' === wp_get_environment_type() ? false : $show;
+	}
+);
+```
+
+**Notes:**
+- Since 3.13.0
+- The [`OIDC_HIDE_DISCOVERY_IMPORT`](../configure/constants.md#other-constants) constant does the same without code.
 
 ---
 
@@ -1141,19 +1525,22 @@ add_filter( 'openid-connect-generic-settings', function ( $settings ) {
 
 **Example: Cleanup Old User Meta**
 ```php
-add_action('openid-connect-generic-cron-daily', function() {
-    // Clean up old login tracking data
-    $users = get_users(['meta_key' => 'oidc_last_login']);
+add_action(
+	'openid-connect-generic-cron-daily',
+	function () {
+		// Clean up old login tracking data.
+		$users = get_users( array( 'meta_key' => 'oidc_last_login' ) );
 
-    foreach ($users as $user) {
-        $last_login = get_user_meta($user->ID, 'oidc_last_login', true);
+		foreach ( $users as $user ) {
+			$last_login = get_user_meta( $user->ID, 'oidc_last_login', true );
 
-        // Remove meta if user hasn't logged in for 90 days
-        if ($last_login && strtotime($last_login) < strtotime('-90 days')) {
-            delete_user_meta($user->ID, 'oidc_last_login');
-        }
-    }
-});
+			// Remove meta if user hasn't logged in for 90 days.
+			if ( $last_login && strtotime( $last_login ) < strtotime( '-90 days' ) ) {
+				delete_user_meta( $user->ID, 'oidc_last_login' );
+			}
+		}
+	}
+);
 ```
 
 **Notes:**
@@ -1172,6 +1559,23 @@ add_action('openid-connect-generic-cron-daily', function() {
 
 **Why Deprecated:**
 The plugin no longer uses a cookie to remember where to send users after login; it stores that with the login state.
+
+**Example: Move to the Replacement**
+```php
+// Instead of 'openid-connect-generic-cookie-redirect-url':
+add_filter(
+	'openid-connect-generic-client-redirect-to',
+	function ( $redirect_url ) {
+		return admin_url( 'profile.php' );
+	}
+);
+```
+
+## Building on the Plugin
+
+Hooks are part of the plugin's supported API. For the rest of it, and what's internal, see [Building on the Plugin](building-on-the-plugin.md).
+
+---
 
 ## Getting Help
 

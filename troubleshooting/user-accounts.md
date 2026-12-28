@@ -12,15 +12,15 @@ nav_order: 4
 
 **Solutions:**
 1. **Enable Link Existing Users:**
-   - Settings > OpenID Connect Client > User Settings
+   - Settings > OpenID Connect Client > Users
    - Check "Link Existing Users"
 
 2. **Change identity method:**
-   - Settings > OpenID Connect Client > Identify with User Name
+   - Settings > OpenID Connect Client > Users > Identify with User Name
    - Check this to use username instead of email for matching
 
 3. **Customize email formatting:**
-   - Settings > OpenID Connect Client > Email Formatting
+   - Settings > OpenID Connect Client > Users > Email Formatting
    - **Use template to create unique emails**: `{sub}@company.local`
 
 ---
@@ -31,7 +31,7 @@ nav_order: 4
 
 **Solutions:**
 1. **Enable user creation:**
-   - Settings > OpenID Connect Client > User Settings
+   - Settings > OpenID Connect Client > Users
    - Check "Create user if does not exist"
 
 2. **Check filters:**

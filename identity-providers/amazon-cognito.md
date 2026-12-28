@@ -61,7 +61,7 @@ This guide uses the default Cognito user pool.
 - Name the user pool, the hosted domain and the app client.
 - Choose **Public client** as the app type.
 - **Client Secret**: choose **Don't generate a client secret**. The plugin still needs a client secret, but a secret generated here failed in the contributor's tests. Generate a random key in your password manager instead, and use it in the plugin's settings.
-- **Allowed Callback URLs**: use the plugin's redirect URI, shown on its settings page. It usually looks like `https://example.com/openid-connect-authorize`.
+- **Allowed Callback URLs**: use the plugin's redirect URI, shown on the settings page's **URLs** tab. It usually looks like `https://example.com/openid-connect-authorize`.
 
 ![The app client step: app type, client secret and allowed callback URLs](https://user-images.githubusercontent.com/32608044/184853968-10af61ff-7c34-4744-981c-01b085d816b7.png)
 

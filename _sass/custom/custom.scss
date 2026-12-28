@@ -212,3 +212,9 @@ table.setting {
     background: #583da5;
   }
 }
+
+// Code samples use tabs (WordPress Coding Standards); show them four columns wide.
+pre,
+code {
+  tab-size: 4;
+}

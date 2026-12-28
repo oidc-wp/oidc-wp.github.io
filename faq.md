@@ -184,7 +184,7 @@ Common causes and solutions:
 
 ### 2. State Not Found or Expired
 - **Issue:** OAuth state timeout or cache issue
-- **Solution:** Increase State Time Limit or check object caching
+- **Solution:** Increase [State time limit](configure/settings.md#state-time-limit) or check object caching
 - **See:** [State not found troubleshooting](troubleshooting/authentication.md#invalid-state-or-missing-state)
 
 ### 3. SSL Certificate Problems
@@ -206,17 +206,16 @@ Common causes and solutions:
 ## How do I enable debugging/logging?
 
 1. **Enable plugin logging:**
-   - Go to **Dashboard > Settings > OpenID Connect Client**
-   - Scroll to **Log Settings**
+   - Go to **Settings > OpenID Connect Client** and open the **Logs** tab
    - Check **Enable Logging**
-   - View logs at bottom of settings page
+   - View the log on **Settings > OpenID Connect Client > Logs**
 
 2. **Enable WordPress debugging:**
    ```php
-   // Add to wp-config.php
-   define('WP_DEBUG', true);
-   define('WP_DEBUG_LOG', true);
-   define('WP_DEBUG_DISPLAY', false);
+   // In wp-config.php.
+   define( 'WP_DEBUG', true );
+   define( 'WP_DEBUG_LOG', true );
+   define( 'WP_DEBUG_DISPLAY', false );
    ```
 
 3. **View debug log:**

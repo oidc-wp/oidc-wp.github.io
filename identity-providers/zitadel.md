@@ -57,7 +57,7 @@ Besides the standard scopes `openid email profile offline_access`, ZITADEL uses 
 2. **OpenID Scope:** `openid email profile offline_access urn:zitadel:iam:org:id:{your_organization_id} urn:zitadel:iam:org:project:roles`, with your organization's ID.
 3. **Endpoints, JWKS URI and Issuer:** from the discovery document.
 4. **End Session Endpoint URL:** the `end_session_endpoint` from the discovery document, so logging out of WordPress also ends the ZITADEL session.
-5. **Identity Key:** `preferred_username`.
+5. **Username Key:** `preferred_username`.
 6. **Nickname Key:** `preferred_username`, `name` or `sub`.
 7. **Email Formatting:** `{email}`.
 8. **Enable Refresh Token:** checked.
