@@ -405,7 +405,8 @@ Use an alternate redirect URI method instead of admin-ajax.
 **Notes:**
 
 - **Important**:
-  - **Must flush rewrite rules after changing** - visit Settings > Permalinks and click Save
+  - Needs a permalink structure other than **Plain** (Settings > Permalinks)
+  - **Must flush rewrite rules after changing** - visit Settings > Permalinks and click Save Changes. Otherwise the new address returns a 404
   - Changes the callback URL you register with your IDP to `https://your-site.example/openid-connect-authorize`, based on your site address
   - Check your site's redirect URI on the settings page's **URLs** tab
 - **WordPress in a subdirectory (such as Bedrock)**:
