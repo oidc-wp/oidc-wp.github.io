@@ -1059,6 +1059,7 @@ Let your IDP end WordPress sessions, for example when the user logs out elsewher
 - Since 3.13.0
 - Give your IDP the **Back-Channel Logout URL** from the settings page's URLs tab. It only works while this setting is on.
 - A logout token with a `sid` ends the matching WordPress session; one with only a `sub` ends all of that user's sessions.
+- A logout token with a `sid` doesn't end sessions that have no stored `sid`: those started before the site updated to 3.13.0, and all of them if your IDP doesn't include `sid` in the ID token.
 - Sessions stored outside user meta (by a session plugin) can't be matched by `sid`, so all of the user's sessions end.
 - Logout tokens are checked against your IDP's keys (see [JWKS URI](#jwks-uri)), and a token can't be used twice.
 - Fires the [`openid-connect-generic-backchannel-logout`](../extend/hooks.md#openid-connect-generic-backchannel-logout) action after a logout.
