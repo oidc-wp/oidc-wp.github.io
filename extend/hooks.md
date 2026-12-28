@@ -1454,9 +1454,25 @@ add_filter(
 );
 ```
 
+**Example 3: The Client Secret from a File**
+```php
+// In a must-use plugin. Keep the file outside the web root.
+add_filter(
+	'openid-connect-generic-settings',
+	function ( $settings ) {
+		$file = '/var/secrets/oidc-client-secret';
+		if ( is_readable( $file ) ) {
+			$settings->client_secret = trim( file_get_contents( $file ) );
+		}
+		return $settings;
+	}
+);
+```
+
 **Notes:**
+- Runs on every request, so cache the result of anything slow, such as a request to a secret manager.
 - Runs on WordPress's `init` action, so add the filter earlier: in a plugin, a must-use plugin or a theme's `functions.php`.
-- On the settings page, settings show the filtered values, and saving the page stores them in the database.
+- On the settings page, settings show the filtered values, and saving the page stores them in the database. The Client Secret is the exception: a filtered one is never stored.
 - For values that admins shouldn't change, [constants](../configure/constants.md) are simpler: a setting defined as a constant can't be changed on the settings page.
 
 **Related Hooks:** [`openid-connect-generic-settings-fields`](#openid-connect-generic-settings-fields)

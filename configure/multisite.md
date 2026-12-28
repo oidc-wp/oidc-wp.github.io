@@ -34,7 +34,7 @@ define( 'OIDC_CREATE_IF_DOES_NOT_EXIST', true );
 
 Every setting has a constant except [Disable SSL Verify and Allow Internal IDP](constants.md#settings-without-constants), which are set on each site. See [All Constants](constants.md#all-constants) for the full list.
 
-**Note:** A field disabled by a constant still shows its value on the settings page to anyone who can open that page, except the Client Secret, which shows a stand-in.
+**Note:** A field disabled by a constant still shows its value on the settings page to anyone who can open that page, except the Client Secret, which shows only its length and, for secrets of 16 characters or more, the last four characters.
 
 ---
 

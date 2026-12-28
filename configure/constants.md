@@ -15,7 +15,7 @@ The settings page's **Help** panel lists every constant, the values it takes, an
 
 ## All Constants
 
-All 37 setting constants, grouped by the settings page tab they belong to. Copy what you need, and delete the lines for settings you want to keep managing on the settings page. The Connection values are examples; every other value is the setting's default.
+All 36 setting constants, grouped by the settings page tab they belong to. Copy what you need, and delete the lines for settings you want to keep managing on the settings page. The Connection values are examples; every other value is the setting's default.
 
 ```php
 // Paste into wp-config.php, above the "That's all, stop editing!" line.
@@ -53,7 +53,6 @@ define( 'OIDC_EMAIL_FORMAT', '{email}' ); // Email Formatting.
 define( 'OIDC_DISPLAYNAME_FORMAT', '' ); // Display Name Formatting.
 define( 'OIDC_REDIRECT_USER_BACK', false ); // Redirect Back to Origin Page.
 define( 'OIDC_ENABLE_REFRESH_TOKEN', true ); // Enable Refresh Token.
-define( 'OIDC_REDIRECT_ON_LOGOUT', true ); // Redirect to the login screen when session is expired. No effect since 3.10.0.
 define( 'OIDC_BACKCHANNEL_LOGOUT', false ); // Back-Channel Logout.
 
 // Site Privacy tab.

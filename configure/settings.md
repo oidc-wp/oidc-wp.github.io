@@ -83,6 +83,10 @@ The secret key that authenticates your WordPress site to the Identity Provider.
   1. When registering your WordPress site in your IDP, you'll receive a Client Secret
   2. Store it securely
   3. Configure via constant (recommended) or settings page
+- Since 3.13.0, a saved secret is never shown on the settings page. The page shows its length and, for secrets of 16 characters or more, the last four characters, so you can tell which one is set.
+- To keep the saved secret, leave the field empty when you save. To replace it, enter the new one.
+- To delete it, for example when your IDP uses PKCE without a client secret, check **Remove the saved secret** and save.
+- If you're moving the secret to the constant, remove the saved one first. Defining the constant doesn't delete it from the database.
 
 <!-- /setting: client_secret -->
 
@@ -1015,45 +1019,15 @@ Refresh the access token with the refresh token when it expires, so the IDP can 
 **Notes:**
 
 - Some IDPs only issue refresh tokens when `offline_access` is in the OpenID Scope setting
-- Refresh didn't run in 3.10.4 through 3.11.7, so sites updating to 3.12.0 see this behavior for the first time
+- Refresh didn't run in 3.10.1 through 3.11.7, so sites updating to 3.12.0 see this behavior for the first time
 - WordPress sessions are separate from IDP token expiration
 - **How it works**:
   - When a logged-in user's access token has expired, the next page load requests new tokens with the refresh token
-  - If the IDP rejects the refresh (for example, the user was disabled or their IDP session ended), the user is logged out of WordPress
+  - If the IDP rejects the refresh (for example, the user was disabled or their IDP session ended), the user is logged out of WordPress and sent to the login page. Since 3.13.0, it tells them "Your session has expired. Please log in again."
+  - If the refresh fails for another reason, such as a wrong client secret or an IDP that can't be reached, the user is also logged out, and the login page shows the error
   - If the IDP issued no refresh token, nothing happens and the WordPress session continues
 
 <!-- /setting: token_refresh_enable -->
-
----
-
-<!-- setting: redirect_on_logout -->
-### Redirect to the login screen when session is expired
-
-Meant to send users to the login screen when their access token expires. Has no effect since 3.10.0.
-
-<!-- setting-table: redirect_on_logout -->
-
-| Setting Name | `redirect_on_logout` |
-|---|---|
-| Environment Variable | `OIDC_REDIRECT_ON_LOGOUT` |
-| Location | Settings > OpenID Connect Client > Users > Sessions |
-| Default Value | Checked |
-| Example Value | — |
-{: .setting }
-
-<!-- /setting-table: redirect_on_logout -->
-
-{: .important }
-> This setting has had no effect since 3.10.0, whether it's checked or not.
-
-**Notes:**
-
-- **What happens when an access token expires**:
-  - If the plugin can refresh the token (see [Enable Refresh Token](#enable-refresh-token)), the user stays logged in.
-  - If refreshing fails, the user is logged out and sent to the login screen with an error message.
-  - If there is no refresh token, nothing happens: the WordPress login session continues until it ends on its own.
-
-<!-- /setting: redirect_on_logout -->
 
 ---
 
