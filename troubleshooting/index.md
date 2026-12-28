@@ -61,13 +61,13 @@ A failed login is logged with its error code as the type, such as `missing-state
 | `issuer-mismatch` | A token's issuer differs from the [Issuer](../configure/settings.md#issuer) setting. |
 | `jwt-validation-failed`, `jwt-verification-failed`, `jwt-claims-invalid` | An ID token failed its signature or claim checks. See [Token Validation Errors](tokens.md). |
 | `aggregated-claim-jwt-validation-failed`, `aggregated-jwt-not-verified` | A claim from another source couldn't be validated, or wasn't, because the JWKS URI isn't set. |
-| `jwks-not-configured`, `jwks-not-configured-insecure` | The [JWKS URI](../configure/settings.md#jwks-uri) isn't set, so token signatures can't be verified. |
+| `jwks-not-configured`, `jwks-not-configured-insecure` | The [JWKS URI](../configure/settings.md#jwks-uri) isn't set, so ID token signatures aren't verified, and the plugin relies on HTTPS to the token endpoint instead. Back-channel logout tokens are refused without it. |
 | `jwks-fetch-failed`, `jwks-invalid-format`, `jwks-keys-expired` | The IDP's keys couldn't be fetched, weren't usable, or expired before a refresh succeeded. |
 | `backchannel-logout-success`, `backchannel-logout-failed`, `logout-token-invalid` | A [back-channel logout](../configure/settings.md#back-channel-logout) ended a user's sessions, or its logout token was refused. |
 | `discovery-import` | Settings were imported from a discovery document, with the fields it filled and the ones constants kept. |
 | `ssl-bypass-warning` | A request was sent with [Disable SSL Verify](../configure/settings.md#disable-ssl-verify) on. |
 
-With [Verbose Logging](../configure/settings.md#verbose-logging) on, routine steps are logged too: `authentication-url-built`, `token-request`, `token-refresh` and `userinfo-request`.
+With [Verbose Logging](../configure/settings.md#verbose-logging) on, routine steps are logged too: `authentication-url-built`, `token-request`, `token-refresh` and `userinfo-request`. So is `shortcode-endpoint-ignored`, when a shortcode's [`endpoint_login`](../extend/shortcodes.md#link-to-another-page-on-your-idp) can't be used.
 
 Log types were renamed in 3.13.0; older entries are listed under their new names.
 

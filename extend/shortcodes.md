@@ -25,10 +25,9 @@ This will place a link on the page with some simple styling.
 Most parts of the login URL generated with the button/link are configurable as shortcode attributes, but it's uncommon to need to modify more than just the `redirect_to` attribute. Any attribute not provided in the shortcode will use the plugin settings.
 
 * `button_text` - Change the text of the button.
-* `endpoint_login` - IDP login endpoint
+* `endpoint_login` - Another page on your IDP to send the visitor to, such as its sign-up page. See [Link to Another Page on Your IDP](#link-to-another-page-on-your-idp)
 * `scope` - Authorization scopes
-* `client_id` - Client ID
-* `redirect_uri` - The WordPress URI the IDP uses to authenticate the request
+* `acr_values` - Authentication context values to request
 * `redirect_to` - After login, where the visitor should be redirected to on the WordPress site
 
 ### Who Sees the Button
@@ -74,10 +73,9 @@ For great styling flexibility, this shortcode will provide just the login URL.
 
 Most parts of the login URL are configurable as shortcode attributes, but it's uncommon to need to modify more than just the `redirect_to` attribute. Any attribute not provided in the shortcode will use the plugin settings.
 
-* `endpoint_login` - IDP login endpoint
+* `endpoint_login` - Another page on your IDP to send the visitor to, such as its sign-up page. See [Link to Another Page on Your IDP](#link-to-another-page-on-your-idp)
 * `scope` - Authorization scopes
-* `client_id` - Client ID
-* `redirect_uri` - The WordPress URI the IDP uses to authenticate the request
+* `acr_values` - Authentication context values to request
 * `redirect_to` - After login, where the visitor should be redirected to on the WordPress site
 
 ### Example
@@ -102,6 +100,24 @@ add_action(
 	}
 );
 ```
+
+---
+
+## Link to Another Page on Your IDP
+
+Set `endpoint_login` on either shortcode to send visitors to a different page on your IDP, for example to register:
+
+```
+[openid_connect_generic_login_button button_text="Sign up" endpoint_login="https://idp.example.com/register"]
+```
+
+Since 3.13.0:
+
+- The URL must have the same scheme, host and port as the [Login Endpoint URL](../configure/settings.md#login-endpoint-url) setting. Otherwise the plugin uses that setting, and the button works as a normal login button. With [Verbose Logging](../configure/settings.md#verbose-logging) on, the log has a `shortcode-endpoint-ignored` entry
+- The URL's own query arguments are kept, except the ones that control the login request, such as `scope`, `acr_values`, `state` and `claims`. To set the scope or `acr_values`, use the shortcode attributes with those names
+- The `client_id` and `redirect_uri` attributes are ignored, because the plugin always completes a login with its settings
+
+These rules apply to attributes typed into a shortcode. To set other values, use the [`openid-connect-generic-auth-url`](hooks.md#openid-connect-generic-auth-url) filter.
 
 ---
 

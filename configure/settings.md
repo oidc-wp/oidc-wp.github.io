@@ -289,10 +289,10 @@ The IDP endpoint providing public keys for JWT signature verification.
 {: .warning-title }
 > Security Implications
 >
-> - **Highly recommended** for production environments
-> - Validates that ID tokens were actually issued by your IDP
-> - Protects against token forgery attacks
-> - Without JWKS, tokens are validated using only issuer and audience checks
+> - **Recommended**: the plugin checks each ID token's signature against your IDP's keys
+> - If it's empty, signatures aren't verified. The plugin relies on the HTTPS connection to the token endpoint instead, which [OpenID Connect allows](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation) because the token comes straight from the IDP. The [Token Validation Endpoint URL](#token-validation-endpoint-url) must then use HTTPS
+> - The plugin never switches to this on its own: if the JWKS URI is set and the keys can't be fetched, logins fail once there are no earlier keys to use
+> - To choose it, clear the field and save, for example after importing settings from a discovery document
 
 **Notes:**
 
